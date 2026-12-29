@@ -275,10 +275,27 @@ Do not treat the roadmap as authorization to implement
 every phase simultaneously.
 
 
-## 11. External References
 
-Yautja — Pete Hottelet
+## 11. External References and Attribution
+
+### Yautja — Pete Hottelet
+
 https://github.com/petehottelet/yautja
 
-Retain applicable license notices and attribution for
-any adapted source code.
+Copyright (c) 2026 Pete Hottelet
+Licensed under the MIT License.
+
+The RIPLEY webcam treatment in Cyberpunk Avatar Faker V2
+is adapted from Yautja's original RIPLEY palette and
+thermal image-processing techniques.
+
+The implementation has been adapted for real-time,
+browser-based JavaScript processing without Python,
+machine learning models, or external dependencies.
+
+The original copyright and MIT license are retained
+within filters.js.
+
+Original license:
+https://github.com/petehottelet/yautja/blob/main/LICENSE
+
