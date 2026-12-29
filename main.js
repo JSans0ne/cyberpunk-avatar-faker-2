@@ -64,3 +64,9 @@ function changePart(name, direction) {
 document.getElementById('download').addEventListener('click', () => {
   downloadAvatar(Object.keys(faceParts).map(selectedPart));
 });
+
+setupWebcam(
+  document.getElementById('camera-preview'),
+  document.getElementById('camera-toggle'),
+  document.getElementById('camera-status')
+);

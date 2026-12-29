@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="face-parts.js"></script>
 <script defer src="export.js"></script>
+<script defer src="webcam.js"></script>
 <script defer src="main.js"></script>
 </head>
 <body>
@@ -22,12 +23,23 @@
       <h1>FIND YOUR FUTURE FACE</h1>
       <div class="bars" aria-hidden="true"><span></span><span></span><span></span></div>
     </header>
-    <div class="sections" id="sections"></div>
+    <div class="sections" id="sections">
+      <video class="camera-preview" id="camera-preview" muted playsinline hidden aria-hidden="true"></video>
+    </div>
     <button class="download" id="download" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
       STEAL IT HERE
     </button>
     <div class="footer">▸ CYBERNETIC CUSTOMIZATION TERMINAL ◂</div>
+  </div>
+  <div class="camera-controls">
+    <button type="button" id="camera-toggle" aria-controls="camera-preview"
+            data-cancel="Cancel camera" data-stop="Turn camera off">Turn camera on</button>
+    <div id="camera-status" role="status"
+         data-unsupported="Camera unavailable. Use HTTPS or localhost in a supported browser."
+         data-denied="Camera access blocked. Check your browser’s camera permissions to try again."
+         data-unavailable="Camera unavailable. Check that it’s connected and free to use."
+         data-ended="Camera disconnected. Turn it on again to retry."></div>
   </div>
 </main>
 

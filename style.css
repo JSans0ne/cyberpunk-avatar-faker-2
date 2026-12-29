@@ -7,7 +7,7 @@ body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding
 .tr { top: -4px; right: -4px; border-top-width: 4px; border-right-width: 4px; }
 .bl { bottom: -4px; left: -4px; border-bottom-width: 4px; border-left-width: 4px; }
 .br { bottom: -4px; right: -4px; border-bottom-width: 4px; border-right-width: 4px; }
-.tech, .part-name, .part-type, .footer { font: 12px/16px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+.tech, .part-name, .part-type, .footer, .camera-controls { font: 12px/16px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
 .tech { position: absolute; white-space: nowrap; }
 .top { top: -24px; left: 48px; }
 .bottom { bottom: -24px; right: 48px; }
@@ -18,7 +18,21 @@ h1 { font: bold 36px/40px 'Courier New', monospace; letter-spacing: .1em; margin
 .bars span { height: 4px; width: 64px; background: #f97316; }
 .bars span:nth-child(2) { width: 32px; opacity: .5; }
 .bars span:nth-child(3) { width: 16px; opacity: .3; }
-.sections { border: 1px solid rgba(249,115,22,.5); margin-bottom: 24px; }
+.sections { position: relative; border: 1px solid rgba(249,115,22,.5); margin-bottom: 24px; }
+.camera-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scaleX(-1);
+  opacity: .6;
+  pointer-events: none;
+}
+.camera-controls { position: absolute; top: calc(100% + 6px); left: 48px; right: 48px; }
+.camera-controls button { font: inherit; width: 140px; padding: 7px 0; }
+#camera-status:not(:empty) { margin: 8px 0 16px; }
 .section { position: relative; height: 128px; display: flex; align-items: center; justify-content: center; border-top: 1px solid rgba(249,115,22,.3); border-bottom: 1px solid rgba(249,115,22,.3); }
 .artwork { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; overflow: hidden; }
 .artwork svg { width: 256px; height: 128px; }
@@ -42,6 +56,7 @@ button:focus-visible { outline: 2px solid #fb923c; outline-offset: 3px; }
   .heading { margin-bottom: 24px; }
   .top { left: 12px; }
   .bottom { right: 12px; }
+  .camera-controls { left: 12px; right: 12px; }
   .prev { left: 8px; }
   .next { right: 8px; }
   .part-name { left: 8px; }
