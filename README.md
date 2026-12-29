@@ -1,8 +1,7 @@
-# cyberpunk-avatar-faker-2
 
 # CYBERPUNK AVATAR FAKER — V2
 
-## Creative Concept
+## 01. Creative Concept
 
 An interactive identity fabrication terminal situated within
 a fictional cyberpunk dystopia, where individuals construct
@@ -10,79 +9,227 @@ false digital identities in response to pervasive facial
 identification and surveillance systems.
 
 V2 introduces the audience's live image into the experience
-while maintaining the separation between their actual identity
+while maintaining a separation between their actual identity
 and the fabricated avatar they construct.
 
-## Development Goals
+The interface should eventually feel like stolen, hacked,
+unfinished identity fabrication technology.
+
+This project is a fictional artistic experience, not a tool
+for real-world identity verification circumvention.
+
+
+## 02. Development Philosophy
+
+FUNCTIONALITY FIRST. CREATIVE DESIGN SECOND.
 
 - Preserve V1 as an independent, playable project.
-- Introduce real-time webcam input.
-- Adapt the Yautja RIPLEY filter for live video processing.
-- Overlay independently selectable facial features onto the
-  webcam image.
-- Retain the existing HUD design during initial development.
-- Preserve the separation of eyes, nose, and mouth selections.
-- Export the selected features as an assembled avatar on black,
-  independent of the webcam image.
-- Eventually upgrade the exported facial artwork to a frosted,
-  pixelated, low-resolution raster aesthetic.
-- Develop a hacked, salvaged, and imperfect cyberpunk interface.
-- Introduce atmospheric scanning graphics after establishing
-  the core functionality.
+- Develop V2 in its own repository.
+- Retain the existing V1 design during functional development.
+- Establish and test core functionality before redesigning.
+- Introduce temporary placeholders only when structurally
+  or functionally necessary.
+- Make visual elements and application systems independently
+  replaceable wherever practical.
+- Avoid unnecessary dependencies and complexity.
+- Test each development phase before proceeding.
+- Preserve successful development milestones through Git.
+- Do not implement later phases prematurely.
 
-## Development Process
+
+## 03. Intended User Experience
+
+- The user enters the identity fabrication terminal.
+- The user optionally authorizes webcam access.
+- Live webcam footage appears behind the interface.
+- The RIPLEY image treatment processes the live footage.
+- The user independently selects eyes, nose, and mouth.
+- Selected facial elements appear over the webcam footage.
+- Facial elements remain in fixed interface positions.
+- The user may physically align their face with the elements
+  but is not required to do so.
+- The user downloads an assembled fictional avatar.
+- The downloaded avatar contains no webcam imagery.
+
+
+## 04. Visual Direction
+
+### Selection Interface
+
+- Cyan and orange line-drawn facial elements.
+- Retain the abnormal separation between eyes, nose, and mouth
+  established in V1.
+- Hacked, salvaged, imperfect cyberpunk visual language.
+
+### Downloaded Avatar
+
+- Selected facial elements assembled into a complete face.
+- Black background.
+- More natural anatomical spacing than the selection interface.
+- Preserve an element of surprise in the assembled result.
+- Eventually upgrade the facial artwork from line drawings
+  to soft raster and pixel-based imagery.
+
+### Artistic References
+
+- Rounded, low-resolution pixels inspired by DOOM-era
+  video game portraits.
+- Frosted, degraded photographic imagery.
+- Dithering and imperfect digital textures.
+- Avoid literal robotic anatomy or exposed machinery.
+
+These aesthetic developments are deferred until the
+functional foundation is complete.
+
+
+## 05. Development Roadmap
 
 ### Phase 1 — Foundation
-- Establish an independent V2 repository.
-- Transfer the functional V1 code without modifying the original.
-- Separate the application into modular files.
-- Verify all existing functionality.
+
+- Establish the independent V2 repository.
+- Transfer the working V1 application into V2.
+- Leave the original V1 repository untouched.
+- Organize the application into modular components.
+- Verify that existing functionality and appearance
+  remain unchanged.
 
 ### Phase 2 — Webcam Integration
-- Implement browser-based webcam access.
-- Introduce live video behind the existing facial feature HUD.
-- Establish responsive positioning and scaling.
-- Overlay selectable facial features without facial tracking.
 
-### Phase 3 — Image Processing
-- Adapt Yautja's RIPLEY image treatment for real-time
-  browser-based processing.
+- Implement browser-based webcam access.
+- Introduce live video behind the existing HUD.
+- Establish responsive video positioning and scaling.
+- Preserve independent facial feature selection.
+- Display selected line-drawn features over live video.
+- Use fixed positions without facial tracking.
+- Establish camera authorization and deactivation.
+- Use simple functional placeholders where necessary.
+- Preserve avatar creation without webcam access.
+
+### Phase 3 — RIPLEY Image Processing
+
+- Adapt the Yautja RIPLEY image treatment for real-time
+  browser-based video processing.
+- Retain the relevant visual characteristics of RIPLEY
+  without requiring the complete Python processing pipeline.
 - Establish an interchangeable filter system.
 - Test visual quality and performance.
+- Retain applicable source-code attribution and licensing.
 
 ### Phase 4 — Avatar Export
-- Preserve the existing facial feature selection system.
-- Assemble selected components into a complete avatar.
-- Export the fabricated face independently of webcam footage.
-- Verify image quality and anatomical composition.
 
-### Phase 5 — Visual Development
-- Redesign the HUD and typography.
-- Develop upgraded raster facial artwork.
-- Retain simplified line drawings within the selection interface.
-- Create visual contrast between the selection interface and
-  the downloaded avatar.
-- Explore frosted imagery, rounded pixels, dithering,
-  degraded resolution, and imperfect digital textures.
+- Preserve the existing V1 export functionality.
+- Assemble the independently selected facial elements into
+  a complete avatar on a black background.
+- Keep the export renderer independent of the HUD renderer.
+- Exclude webcam footage, interface controls, and decorative
+  HUD graphics from the exported image.
+- Verify composition, resolution, and download functionality.
+- Prepare the export renderer for future raster artwork.
+
+### Phase 5 — Creative Visual Development
+
+Begin only after the functional foundation is verified.
+
+- Redesign the HUD.
+- Refine typography and interface language.
+- Develop the hacked, stolen, and unfinished visual identity.
+- Refine the line-drawn facial selection artwork.
+- Develop upgraded raster facial artwork for avatar exports.
+- Establish visual contrast between the selection interface
+  and the assembled downloaded avatar.
+- Refine the RIPLEY treatment as needed.
 
 ### Phase 6 — Atmospheric Graphics
-- Introduce intermittent scanning lines and numerical readouts.
-- Explore meaningless computational activity and diagnostic code.
-- Introduce temporary visual obstructions over facial features.
-- Balance atmospheric activity with interface usability.
 
-## Proposed File Structure
+- Introduce independent scanning graphics.
+- Explore intermittent lines and changing numerical readouts.
+- Introduce meaningless computational activity and code.
+- Explore temporary striped bars and visual obstructions.
+- Create the impression of facial analysis without requiring
+  actual biometric analysis.
+- Keep atmospheric graphics independent of core functionality.
+- Maintain interface readability and performance.
 
-index.html      — Interface structure and text
-style.css       — Visual design and HUD styling
-main.js         — Interaction and selection logic
-webcam.js       — Webcam access and video processing
-filters.js      — Interchangeable image treatments
-face-parts.js   — Facial feature artwork and data
-export.js       — Avatar assembly and image export
-assets/         — Artwork, textures, and other visual resources
+### Phase 7 — Branded Webcam Authorization
 
-## Development Environment
+Complete the creative design of the webcam authorization
+experience after the overall V2 visual identity is established.
+
+- Replace the functional authorization placeholder.
+- Integrate the authorization screen into the project's
+  established branding and visual language.
+- Preserve the previously verified camera permission logic.
+- Trigger the browser's native camera permission request
+  through explicit user interaction.
+- Maintain genuine transparency regarding webcam access.
+
+The branded authorization interface should be among the
+final creative implementations.
+
+
+## 06. Application Architecture
+
+The following is a proposed modular file structure.
+Adjustments may be made where technically appropriate.
+
+index.html
+    Interface structure and editable text.
+
+style.css
+    HUD design, layout, typography, colors, and styling.
+
+main.js
+    Application interaction, selection state, and coordination.
+
+webcam.js
+    Camera authorization, activation, deactivation,
+    and video input.
+
+filters.js
+    RIPLEY and future interchangeable video treatments.
+
+face-parts.js
+    Facial feature definitions, artwork, and selection data.
+
+export.js
+    Independent avatar composition, rendering, and download.
+
+assets/
+    Raster artwork, textures, fonts, and visual resources.
+
+### Architectural Requirements
+
+- Separate visual presentation from application logic.
+- Maintain a shared selection state for the HUD and export.
+- Allow HUD artwork and exported artwork to differ visually
+  while representing the same selected facial elements.
+- Keep webcam processing independent of avatar export.
+- Keep interface text easily editable.
+- Keep filters interchangeable.
+- Keep decorative graphics independent of functional controls.
+- Allow placeholders to be replaced without restructuring
+  the underlying application.
+
+
+## 07. Webcam Authorization and Privacy
+
+- Request camera access only after explicit user interaction.
+- Use the browser's getUserMedia() API.
+- Request video access only, not microphone access.
+- Process webcam footage locally within the browser.
+- Do not record, store, or transmit webcam footage.
+- Allow the user to deactivate the camera.
+- Properly release camera resources when deactivated.
+- Handle denied permissions and unavailable cameras gracefully.
+- Allow avatar creation without webcam access.
+- Never include webcam imagery in downloaded avatars.
+- Support localhost during development and HTTPS when published.
+
+The browser's native camera permission interface cannot
+be replaced by custom project branding.
+
+
+## 08. Development Environment
 
 - Visual Studio Code
 - OpenAI Codex
@@ -91,28 +238,47 @@ assets/         — Artwork, textures, and other visual resources
 - GitHub Desktop
 - GitHub
 
-## Development Principles
 
-- Establish functionality before redesigning aesthetics.
-- Maintain independent and replaceable application components.
-- Test each development phase before proceeding.
-- Preserve working versions through Git commits.
-- Avoid unnecessary external dependencies.
-- Keep webcam processing local to the browser.
-- Do not include webcam footage in downloaded avatars.
+## 09. V2 Scope Limitations
 
-## V2 Scope Limitations
+The following are outside the scope of V2:
 
-- No facial tracking required.
-- No facial morphing.
-- No real-world identity verification or circumvention functionality.
-- No TouchDesigner integration at this stage.
+- Facial tracking
+- Facial recognition
+- Biometric identification
+- Facial morphing
+- Webcam recording
+- Webcam image inclusion in downloaded avatars
+- Real-world identity verification circumvention
+- TouchDesigner integration
 
-## External References
 
-Yautja by Pete Hottelet
+## 10. Development and Archival Workflow
+
+README.md
+    Current creative direction, approved requirements,
+    technical constraints, and development roadmap.
+
+AGENTS.md
+    Persistent instructions governing Codex's approach
+    to implementing and modifying the application.
+
+Git Commits
+    Historical record of completed and tested developments.
+
+Maintain this README as a consolidated living document.
+When approved decisions change, revise the relevant section
+rather than accumulating contradictory addendums.
+
+Distinguish planned functionality from completed work.
+Do not treat the roadmap as authorization to implement
+every phase simultaneously.
+
+
+## 11. External References
+
+Yautja — Pete Hottelet
 https://github.com/petehottelet/yautja
 
-Retain applicable license notices and attribution for any
-adapted source code.
-
+Retain applicable license notices and attribution for
+any adapted source code.
