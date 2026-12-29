@@ -1,0 +1,53 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 40px 16px; background: black; color: #fb923c; font-family: Arial, sans-serif; }
+.terminal { position: relative; width: 100%; max-width: 672px; }
+.frame { position: absolute; inset: 0; border: 4px solid rgba(249,115,22,.6); pointer-events: none; }
+.corner { position: absolute; width: 32px; height: 32px; border-color: #fb923c; border-style: solid; border-width: 0; }
+.tl { top: -4px; left: -4px; border-top-width: 4px; border-left-width: 4px; }
+.tr { top: -4px; right: -4px; border-top-width: 4px; border-right-width: 4px; }
+.bl { bottom: -4px; left: -4px; border-bottom-width: 4px; border-left-width: 4px; }
+.br { bottom: -4px; right: -4px; border-bottom-width: 4px; border-right-width: 4px; }
+.tech, .part-name, .part-type, .footer { font: 12px/16px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+.tech { position: absolute; white-space: nowrap; }
+.top { top: -24px; left: 48px; }
+.bottom { bottom: -24px; right: 48px; }
+.content { background: #000; border: 2px solid rgba(249,115,22,.4); padding: 32px; }
+.heading { text-align: center; margin-bottom: 32px; }
+h1 { font: bold 36px/40px 'Courier New', monospace; letter-spacing: .1em; margin: 0 0 8px; text-shadow: 0 0 10px rgba(255,165,0,.5); }
+.bars { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
+.bars span { height: 4px; width: 64px; background: #f97316; }
+.bars span:nth-child(2) { width: 32px; opacity: .5; }
+.bars span:nth-child(3) { width: 16px; opacity: .3; }
+.sections { border: 1px solid rgba(249,115,22,.5); margin-bottom: 24px; }
+.section { position: relative; height: 128px; display: flex; align-items: center; justify-content: center; border-top: 1px solid rgba(249,115,22,.3); border-bottom: 1px solid rgba(249,115,22,.3); }
+.artwork { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; overflow: hidden; }
+.artwork svg { width: 256px; height: 128px; }
+button { color: #fb923c; background: rgba(249,115,22,.2); border: 1px solid #f97316; cursor: pointer; transition: background .15s, box-shadow .3s; }
+button:hover { background: rgba(249,115,22,.4); }
+button:focus-visible { outline: 2px solid #fb923c; outline-offset: 3px; }
+.arrow { position: absolute; z-index: 1; padding: 8px; display: grid; place-items: center; }
+.arrow svg { width: 24px; height: 24px; }
+.prev { left: 16px; }
+.next { right: 16px; }
+.part-name, .part-type { position: absolute; bottom: 8px; }
+.part-name { left: 16px; letter-spacing: .05em; }
+.part-type { right: 16px; color: rgba(251,146,60,.6); }
+.download { display: flex; align-items: center; gap: 12px; margin: 0 auto; padding: 12px 32px; border-width: 2px; font: bold 16px/24px 'Courier New', monospace; letter-spacing: .1em; }
+.download svg { width: 20px; height: 20px; flex-shrink: 0; }
+.download:hover { box-shadow: 0 0 20px rgba(255,165,0,.5); }
+.footer { text-align: center; margin-top: 24px; color: rgba(251,146,60,.4); }
+@media(max-width: 480px) {
+  .content { padding: 20px 12px; }
+  h1 { font-size: 28px; line-height: 32px; }
+  .heading { margin-bottom: 24px; }
+  .top { left: 12px; }
+  .bottom { right: 12px; }
+  .prev { left: 8px; }
+  .next { right: 8px; }
+  .part-name { left: 8px; }
+  .part-type { right: 8px; }
+  .download { padding: 12px 18px; }
+}
+.part-type {
+    display: none;
+}
