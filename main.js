@@ -65,8 +65,21 @@ document.getElementById('download').addEventListener('click', () => {
   downloadAvatar(Object.keys(faceParts).map(selectedPart));
 });
 
-setupWebcam(
-  document.getElementById('camera-preview'),
-  document.getElementById('camera-toggle'),
-  document.getElementById('camera-status')
-);
+const cameraVideo = document.getElementById('camera-preview');
+const cameraStatus = document.getElementById('camera-status');
+const ripleyToggle = document.getElementById('ripley-toggle');
+const preview = createFilterPreview(cameraVideo, document.getElementById('filtered-preview'), () => {
+  ripleyToggle.checked = false;
+  cameraStatus.textContent = cameraStatus.dataset.filterError;
+});
+
+function updatePreview(active) {
+  ripleyToggle.closest('label').hidden = !active;
+  preview.setFilter(active && ripleyToggle.checked ? videoFilters.ripley : null);
+}
+
+ripleyToggle.addEventListener('change', () => {
+  cameraStatus.textContent = '';
+  updatePreview(!cameraVideo.hidden);
+});
+setupWebcam(cameraVideo, document.getElementById('camera-toggle'), cameraStatus, updatePreview);

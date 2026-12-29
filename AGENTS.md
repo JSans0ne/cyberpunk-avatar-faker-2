@@ -35,3 +35,11 @@
 - Flag implementation decisions that require README updates.
 - Do not independently change approved creative direction.
 - Distinguish completed functionality from planned development.
+
+- Avoid repeated attempts to retrieve unavailable external
+  resources.
+- If retrieval fails after one retry, stop and identify
+  the exact files or resources required.
+- Allow the user to supply external resources locally
+  before continuing implementation.
+- Prioritize efficient use of reasoning and execution resources.

@@ -30,8 +30,11 @@ h1 { font: bold 36px/40px 'Courier New', monospace; letter-spacing: .1em; margin
   opacity: .6;
   pointer-events: none;
 }
+#filtered-preview:not([hidden]) + video { opacity: 0; }
 .camera-controls { position: absolute; top: calc(100% + 6px); left: 48px; right: 48px; }
 .camera-controls button { font: inherit; width: 140px; padding: 7px 0; }
+.filter-control:not([hidden]) { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; vertical-align: middle; cursor: pointer; }
+.filter-control input { margin: 0; accent-color: #fb923c; }
 #camera-status:not(:empty) { margin: 8px 0 16px; }
 .section { position: relative; height: 128px; display: flex; align-items: center; justify-content: center; border-top: 1px solid rgba(249,115,22,.3); border-bottom: 1px solid rgba(249,115,22,.3); }
 .artwork { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; overflow: hidden; }
@@ -62,6 +65,9 @@ button:focus-visible { outline: 2px solid #fb923c; outline-offset: 3px; }
   .part-name { left: 8px; }
   .part-type { right: 8px; }
   .download { padding: 12px 18px; }
+}
+@media (max-width: 380px) {
+  .filter-control:not([hidden]) { display: flex; width: fit-content; margin: 8px 0; }
 }
 .part-type {
     display: none;

@@ -8,6 +8,7 @@
 <script defer src="face-parts.js"></script>
 <script defer src="export.js"></script>
 <script defer src="webcam.js"></script>
+<script defer src="filters.js"></script>
 <script defer src="main.js"></script>
 </head>
 <body>
@@ -24,6 +25,7 @@
       <div class="bars" aria-hidden="true"><span></span><span></span><span></span></div>
     </header>
     <div class="sections" id="sections">
+      <canvas class="camera-preview" id="filtered-preview" hidden aria-hidden="true"></canvas>
       <video class="camera-preview" id="camera-preview" muted playsinline hidden aria-hidden="true"></video>
     </div>
     <button class="download" id="download" type="button">
@@ -33,9 +35,13 @@
     <div class="footer">▸ CYBERNETIC CUSTOMIZATION TERMINAL ◂</div>
   </div>
   <div class="camera-controls">
-    <button type="button" id="camera-toggle" aria-controls="camera-preview"
+    <button type="button" id="camera-toggle" aria-controls="camera-preview filtered-preview"
             data-cancel="Cancel camera" data-stop="Turn camera off">Turn camera on</button>
+    <label class="filter-control" hidden>
+      <input type="checkbox" id="ripley-toggle" aria-controls="filtered-preview" checked> RIPLEY
+    </label>
     <div id="camera-status" role="status"
+         data-filter-error="Filter unavailable. Showing the unfiltered camera."
          data-unsupported="Camera unavailable. Use HTTPS or localhost in a supported browser."
          data-denied="Camera access blocked. Check your browser’s camera permissions to try again."
          data-unavailable="Camera unavailable. Check that it’s connected and free to use."

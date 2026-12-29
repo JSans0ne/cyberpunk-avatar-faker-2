@@ -1,5 +1,5 @@
 // The video element is the local input for the HUD, independent of avatar export.
-function setupWebcam(video, button, status) {
+function setupWebcam(video, button, status, onActiveChange) {
   const startLabel = button.textContent;
   let current = null;
 
@@ -14,6 +14,7 @@ function setupWebcam(video, button, status) {
     video.hidden = true;
     button.textContent = startLabel;
     status.textContent = message;
+    onActiveChange(false);
   }
 
   async function start() {
@@ -47,7 +48,10 @@ function setupWebcam(video, button, status) {
 
       video.hidden = false;
       await video.play();
-      if (current === session) button.textContent = button.dataset.stop;
+      if (current === session) {
+        button.textContent = button.dataset.stop;
+        onActiveChange(true);
+      }
     } catch (error) {
       if (current !== session) return;
       stop(error.name === 'NotAllowedError' ? status.dataset.denied : status.dataset.unavailable);
