@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 200" width="620" height="200" role="img" aria-labelledby="title desc">
+  <title id="title">OC–TYPE 01 — ASYMMETRIC CONTOUR</title>
+  <desc id="desc">Artist-derived fictional anatomical schematic. Measurements and classifications are illustrative, not biometric data.</desc>
+  <!-- Transparent background. The anatomical paths match the approved preview. -->
+  <g id="classification" fill="#00eeee" opacity="0.45" font-family="monospace" font-size="8">
+    <text x="12" y="10">OC–TYPE 01</text>
+    <text x="608" y="10" text-anchor="end">ASYMMETRIC CONTOUR</text>
+  </g>
+  <g transform="translate(0 18)">
+    <g id="reference-guides" stroke="#00eeee" stroke-width="0.7" opacity="0.28" fill="none">
+      <path d="M12 30V18H24 M258 30V18H246 M12 142V154H24 M258 142V154H246 M310 30V18H322 M608 30V18H596 M310 142V154H322 M608 142V154H596"/>
+      <path d="M12 163H258 M12 159V167 M258 159V167 M310 163H608 M310 159V167 M608 159V167"/>
+      <path d="M154 19V150 M34 78H274" stroke-dasharray="3 6"/>
+      <path d="M438 19V150 M318 78H558" stroke-dasharray="3 6"/>
+    </g>
+    <g id="anatomy" stroke="#00eeee" stroke-width="3" fill="none" stroke-linejoin="bevel" stroke-linecap="square">
+      <path d="M16 86L63 57L108 41L145 39L188 45L232 57L254 72 M40 104L85 120L140 126L191 118L246 93 M132 51L118 70L116 92L123 107 M185 57L194 73L193 99"/>
+      <path d="M314 95L362 60L413 38L454 31L498 39L547 39L600 46 M344 108L389 120L431 128L479 117L525 98L581 55 M415 49L401 67L398 88 M472 55L482 75L480 98"/>
+    </g>
+    <g id="crosshairs" stroke="#00eeee" stroke-width="1.8" fill="none">
+      <path d="M146 78H162 M154 70V86"/>
+      <path d="M430 78H446 M438 70V86"/>
+    </g>
+    <g id="contour-nodes" fill="#00eeee" opacity="0.9">
+      <rect x="61" y="55" width="4" height="4"/>
+      <rect x="106" y="39" width="4" height="4"/>
+      <rect x="186" y="43" width="4" height="4"/>
+      <rect x="138" y="124" width="4" height="4"/>
+      <rect x="360" y="58" width="4" height="4"/>
+      <rect x="411" y="36" width="4" height="4"/>
+      <rect x="545" y="37" width="4" height="4"/>
+      <rect x="477" y="115" width="4" height="4"/>
+    </g>
+    <g id="measurement-labels" fill="#00eeee" opacity="0.45" font-family="monospace" font-size="7">
+      <text x="28" y="12">OC-L / 01</text>
+      <text x="326" y="12">OC-R / 01</text>
+      <text x="135" y="176" text-anchor="middle">PFW / ELONGATED</text>
+      <text x="459" y="176" text-anchor="middle">IPD / REF</text>
+    </g>
+  </g>
+</svg>

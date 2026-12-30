@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 200" width="620" height="200" role="img" aria-labelledby="title desc">
+  <title id="title">OR–TYPE 04 — REDUCED LIP HEIGHT</title>
+  <desc id="desc">Artist-derived fictional oral schematic. Classifications and reference markings are illustrative, not biometric data.</desc>
+  <!-- Approved Version C working baseline. Transparent background. Preserve approved geometry. -->
+  <g id="classification" fill="#00eeee" opacity="0.6" font-family="monospace" font-size="9">
+    <text x="12" y="12">OR–TYPE 04</text>
+    <text x="608" y="12" text-anchor="end">REDUCED LIP HEIGHT</text>
+  </g>
+  <g transform="translate(0 18)">
+    <g id="reference-guides" stroke="#00eeee" stroke-width="0.7" opacity="0.28" fill="none">
+      <path d="M18 30V18H30 M602 30V18H590 M18 142V154H30 M602 142V154H590 M90 163H530 M90 159V167 M530 159V167"/>
+      <path d="M310 20V150 M92 96H528" stroke-dasharray="3 6"/>
+    </g>
+    <path id="anatomy" d="M126 107L161 83L207 69L255 59L298 58L325 54L373 59L422 68L467 84L499 103 M116 116L158 97L203 87L249 80L292 80L339 84L390 93L442 105L520 123 M133 120L190 120L246 116L300 119L350 123L406 127L460 131L498 128" stroke="#00eeee" stroke-width="3" stroke-linejoin="bevel" stroke-linecap="square" fill="none"/>
+    <g id="contour-nodes" fill="#00eeee">
+      <rect x="205" y="67" width="4" height="4"/>
+      <rect x="323" y="52" width="4" height="4"/>
+      <rect x="420" y="66" width="4" height="4"/>
+      <rect x="247" y="78" width="4" height="4"/>
+      <rect x="388" y="91" width="4" height="4"/>
+      <rect x="458" y="129" width="4" height="4"/>
+    </g>
+    <g id="measurement-labels" fill="#00eeee" opacity="0.5" font-family="monospace" font-size="8">
+      <text x="200" y="176" text-anchor="middle">LIP HEIGHT / REDUCED</text>
+      <text x="420" y="176" text-anchor="middle">PROFILE / ELONGATED</text>
+    </g>
+  </g>
+</svg>

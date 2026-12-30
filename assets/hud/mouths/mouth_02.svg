@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 200" width="620" height="200" role="img" aria-labelledby="title desc">
+  <title id="title">OR–TYPE 02 — FULL LOWER LIP</title>
+  <desc id="desc">Artist-derived fictional oral schematic. Classifications and reference markings are illustrative, not biometric data.</desc>
+  <!-- Approved Version C working baseline. Transparent background. Preserve approved geometry. -->
+  <g id="classification" fill="#00eeee" opacity="0.6" font-family="monospace" font-size="9">
+    <text x="12" y="12">OR–TYPE 02</text>
+    <text x="608" y="12" text-anchor="end">FULL LOWER LIP</text>
+  </g>
+  <g transform="translate(0 18)">
+    <g id="reference-guides" stroke="#00eeee" stroke-width="0.7" opacity="0.28" fill="none">
+      <path d="M18 30V18H30 M602 30V18H590 M18 142V154H30 M602 142V154H590 M90 163H530 M90 159V167 M530 159V167"/>
+      <path d="M310 20V150 M92 96H528" stroke-dasharray="3 6"/>
+    </g>
+    <path id="anatomy" d="M139 91L183 73L228 60L259 55L285 58L313 64L350 58L388 51L414 51L452 64L501 88 M121 101L144 107L180 104L228 94L260 88L284 91L314 101L347 104L397 103L465 99L511 105 M150 122L177 140L219 151L270 158L319 163L355 160L397 148L442 130L491 112" stroke="#00eeee" stroke-width="3" stroke-linejoin="bevel" stroke-linecap="square" fill="none"/>
+    <g id="contour-nodes" fill="#00eeee">
+      <rect x="226" y="58" width="4" height="4"/>
+      <rect x="311" y="62" width="4" height="4"/>
+      <rect x="412" y="49" width="4" height="4"/>
+      <rect x="258" y="86" width="4" height="4"/>
+      <rect x="317" y="161" width="4" height="4"/>
+      <rect x="440" y="128" width="4" height="4"/>
+    </g>
+    <g id="measurement-labels" fill="#00eeee" opacity="0.5" font-family="monospace" font-size="8">
+      <text x="200" y="176" text-anchor="middle">LOWER / FULL</text>
+      <text x="420" y="176" text-anchor="middle">CONTOUR / CONVEX</text>
+    </g>
+  </g>
+</svg>

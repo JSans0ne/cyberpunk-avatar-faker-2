@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 200" width="620" height="200" role="img" aria-labelledby="title desc">
+  <title id="title">OR–TYPE 01 — FULL TAPERED CONTOUR</title>
+  <desc id="desc">Artist-derived fictional oral schematic. Classifications and reference markings are illustrative, not biometric data.</desc>
+  <!-- Approved Version C working baseline. Transparent background. Preserve approved geometry. -->
+  <g id="classification" fill="#00eeee" opacity="0.6" font-family="monospace" font-size="9">
+    <text x="12" y="12">OR–TYPE 01</text>
+    <text x="608" y="12" text-anchor="end">FULL TAPERED CONTOUR</text>
+  </g>
+  <g transform="translate(0 18)">
+    <g id="reference-guides" stroke="#00eeee" stroke-width="0.7" opacity="0.28" fill="none">
+      <path d="M18 30V18H30 M602 30V18H590 M18 142V154H30 M602 142V154H590 M90 163H530 M90 159V167 M530 159V167"/>
+      <path d="M310 20V150 M92 96H528" stroke-dasharray="3 6"/>
+    </g>
+    <path id="anatomy" d="M122 110L152 86L189 66L232 57L274 52L319 57L364 55L408 62L455 78L498 100 M128 110L178 104L226 101L275 100L324 99L375 98L430 97L479 99L520 106 M124 111L162 124L206 136L255 143L307 147L360 145L409 139L454 129L496 114 M305 53L319 57L335 56 M158 87L145 95L132 107 M455 78L477 87L498 100" stroke="#00eeee" stroke-width="3" stroke-linejoin="bevel" stroke-linecap="square" fill="none"/>
+    <g id="contour-nodes" fill="#00eeee">
+      <rect x="187" y="64" width="4" height="4"/>
+      <rect x="272" y="50" width="4" height="4"/>
+      <rect x="362" y="53" width="4" height="4"/>
+      <rect x="453" y="76" width="4" height="4"/>
+      <rect x="253" y="141" width="4" height="4"/>
+      <rect x="407" y="137" width="4" height="4"/>
+    </g>
+    <g id="measurement-labels" fill="#00eeee" opacity="0.5" font-family="monospace" font-size="8">
+      <text x="200" y="176" text-anchor="middle">UPPER / FULL</text>
+      <text x="420" y="176" text-anchor="middle">COMMISSURE / TAPERED</text>
+    </g>
+  </g>
+</svg>

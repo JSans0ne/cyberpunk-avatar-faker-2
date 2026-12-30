@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 200" width="620" height="200" role="img" aria-labelledby="title desc">
+  <title id="title">OR–TYPE 05 — CENTRAL LIP FULLNESS</title>
+  <desc id="desc">Artist-derived fictional oral schematic. Classifications and reference markings are illustrative, not biometric data.</desc>
+  <!-- Approved Version C working baseline. Transparent background. Preserve approved geometry. -->
+  <g id="classification" fill="#00eeee" opacity="0.6" font-family="monospace" font-size="9">
+    <text x="12" y="12">OR–TYPE 05</text>
+    <text x="608" y="12" text-anchor="end">CENTRAL LIP FULLNESS</text>
+  </g>
+  <g transform="translate(0 18)">
+    <g id="reference-guides" stroke="#00eeee" stroke-width="0.7" opacity="0.28" fill="none">
+      <path d="M18 30V18H30 M602 30V18H590 M18 142V154H30 M602 142V154H590 M90 163H530 M90 159V167 M530 159V167"/>
+      <path d="M310 20V150 M92 96H528" stroke-dasharray="3 6"/>
+    </g>
+    <path id="anatomy" d="M158 100L187 79L230 66L268 58L285 48L310 56L336 50L359 58L402 62L444 75L483 102 M116 114L153 106L201 103L250 99L285 96L321 99L360 96L400 102L455 106L520 118 M154 118L187 135L231 148L279 156L325 159L374 155L420 145L464 129L477 116" stroke="#00eeee" stroke-width="3" stroke-linejoin="bevel" stroke-linecap="square" fill="none"/>
+    <g id="contour-nodes" fill="#00eeee">
+      <rect x="228" y="64" width="4" height="4"/>
+      <rect x="283" y="46" width="4" height="4"/>
+      <rect x="334" y="48" width="4" height="4"/>
+      <rect x="442" y="73" width="4" height="4"/>
+      <rect x="283" y="94" width="4" height="4"/>
+      <rect x="323" y="157" width="4" height="4"/>
+      <rect x="418" y="143" width="4" height="4"/>
+    </g>
+    <g id="measurement-labels" fill="#00eeee" opacity="0.5" font-family="monospace" font-size="8">
+      <text x="200" y="176" text-anchor="middle">VERMILION / FULL</text>
+      <text x="420" y="176" text-anchor="middle">CUPID'S BOW / DEFINED</text>
+    </g>
+  </g>
+</svg>

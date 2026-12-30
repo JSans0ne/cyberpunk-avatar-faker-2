@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 266" width="420" height="266" role="img" aria-labelledby="title desc">
+  <title id="title">NS–TYPE 02 — BROAD ALAR BASE</title>
+  <desc id="desc">Artist-derived fictional nasal schematic. Classifications and reference markings are illustrative, not biometric data.</desc>
+  <!-- Approved Version C. Transparent background. Preserve the approved geometry. -->
+  <g id="classification" fill="#00eeee" font-family="monospace">
+    <text x="12" y="14" font-size="10" opacity="0.85">NS–TYPE 02</text>
+    <text x="408" y="14" text-anchor="end" font-size="8" opacity="0.5">BROAD ALAR BASE</text>
+  </g>
+  <g id="reference-guides" stroke="#00eeee" stroke-width="0.65" opacity="0.28" fill="none">
+    <path d="M100 44V34H112 M308 34H320V44 M100 232V242H112 M308 242H320V232"/>
+    <path d="M210 34V242 M100 188H320" stroke-dasharray="3 6"/>
+    <path d="M100 248H320 M100 244V252 M320 244V252"/>
+  </g>
+  <g transform="translate(0 0) scale(1)">
+    <path id="anatomy" d="M184 76 L173 105 L158 139 M226 47 L228 91 L232 136 M155 159 L138 151 L122 155 L110 169 L104 186 L107 202 L121 208 L138 207 L154 199 M260 161 L278 152 L294 154 L307 166 L315 183 L312 199 L300 206 L281 205 L267 200 M125 190 L142 181 L152 184 L169 200 L190 211 L211 215 L231 212 L250 201 L264 185 L276 181 L287 187" stroke="#00eeee" stroke-width="2.5" stroke-linejoin="bevel" stroke-linecap="square" fill="none"/>
+    <g id="contour-nodes" fill="#00eeee">
+      <rect x="171.4" y="103.4" width="3.2" height="3.2"/>
+      <rect x="226.4" y="89.4" width="3.2" height="3.2"/>
+      <rect x="120.4" y="153.4" width="3.2" height="3.2"/>
+      <rect x="105.4" y="200.4" width="3.2" height="3.2"/>
+      <rect x="292.4" y="152.4" width="3.2" height="3.2"/>
+      <rect x="310.4" y="197.4" width="3.2" height="3.2"/>
+      <rect x="167.4" y="198.4" width="3.2" height="3.2"/>
+      <rect x="209.4" y="213.4" width="3.2" height="3.2"/>
+      <rect x="248.4" y="199.4" width="3.2" height="3.2"/>
+    </g>
+  </g>
+  <text id="measurement-label" x="210" y="261" text-anchor="middle" fill="#00eeee" opacity="0.45" font-size="7" font-family="monospace">ALAR BASE / BROAD CONTOUR</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 200" width="620" height="200" role="img" aria-labelledby="title desc">
+  <title id="title">OC–TYPE 04 — ROUNDED APERTURE</title>
+  <desc id="desc">Artist-derived fictional anatomical schematic. Measurements and classifications are illustrative, not biometric data.</desc>
+  <!-- Transparent background. The anatomical paths match the approved preview. -->
+  <g id="classification" fill="#00eeee" opacity="0.45" font-family="monospace" font-size="8">
+    <text x="12" y="10">OC–TYPE 04</text>
+    <text x="608" y="10" text-anchor="end">ROUNDED APERTURE</text>
+  </g>
+  <g transform="translate(0 18)">
+    <g id="reference-guides" stroke="#00eeee" stroke-width="0.7" opacity="0.28" fill="none">
+      <path d="M12 30V18H24 M258 30V18H246 M12 142V154H24 M258 142V154H246 M310 30V18H322 M608 30V18H596 M310 142V154H322 M608 142V154H596"/>
+      <path d="M12 163H258 M12 159V167 M258 159V167 M310 163H608 M310 159V167 M608 159V167"/>
+      <path d="M138 19V150 M18 87H258" stroke-dasharray="3 6"/>
+      <path d="M456 19V150 M336 87H576" stroke-dasharray="3 6"/>
+    </g>
+    <g id="anatomy" stroke="#00eeee" stroke-width="3" fill="none" stroke-linejoin="bevel" stroke-linecap="square">
+      <path d="M252 65L227 40L185 27L133 25L82 34L42 57L24 88L39 117L78 139L132 147L186 138L230 114L252 84 M109 51L88 70L85 98L106 121L138 128L168 118L189 94L187 69L163 49 M36 44L74 25L112 19 M201 145L232 130"/>
+      <path d="M326 70L352 44L399 29L452 26L510 35L558 55L589 83L578 112L539 137L482 147L423 141L370 123L335 99 M424 52L401 73L404 101L428 122L461 128L492 113L507 87L495 62L465 49 M486 18L535 27L566 43 M352 133L388 148"/>
+    </g>
+    <g id="crosshairs" stroke="#00eeee" stroke-width="1.8" fill="none">
+      <path d="M130 87H146 M138 79V95"/>
+      <path d="M448 87H464 M456 79V95"/>
+    </g>
+    <g id="contour-nodes" fill="#00eeee" opacity="0.9">
+      <rect x="80" y="32" width="4" height="4"/>
+      <rect x="22" y="86" width="4" height="4"/>
+      <rect x="130" y="145" width="4" height="4"/>
+      <rect x="228" y="112" width="4" height="4"/>
+      <rect x="397" y="27" width="4" height="4"/>
+      <rect x="556" y="53" width="4" height="4"/>
+      <rect x="576" y="110" width="4" height="4"/>
+      <rect x="421" y="139" width="4" height="4"/>
+    </g>
+    <g id="measurement-labels" fill="#00eeee" opacity="0.45" font-family="monospace" font-size="7">
+      <text x="28" y="12">OC-L / 04</text>
+      <text x="326" y="12">OC-R / 04</text>
+      <text x="135" y="176" text-anchor="middle">PFH / HIGH</text>
+      <text x="459" y="176" text-anchor="middle">IPD / REF</text>
+    </g>
+  </g>
+</svg>

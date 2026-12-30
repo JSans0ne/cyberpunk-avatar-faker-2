@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 200" width="620" height="200" role="img" aria-labelledby="title desc">
+  <title id="title">OC–TYPE 05 — LOW INCLINATION</title>
+  <desc id="desc">Artist-derived fictional anatomical schematic. Measurements and classifications are illustrative, not biometric data.</desc>
+  <!-- Transparent background. The anatomical paths match the approved preview. -->
+  <g id="classification" fill="#00eeee" opacity="0.45" font-family="monospace" font-size="8">
+    <text x="12" y="10">OC–TYPE 05</text>
+    <text x="608" y="10" text-anchor="end">LOW INCLINATION</text>
+  </g>
+  <g transform="translate(0 18)">
+    <g id="reference-guides" stroke="#00eeee" stroke-width="0.7" opacity="0.28" fill="none">
+      <path d="M12 30V18H24 M258 30V18H246 M12 142V154H24 M258 142V154H246 M310 30V18H322 M608 30V18H596 M310 142V154H322 M608 142V154H596"/>
+      <path d="M12 163H258 M12 159V167 M258 159V167 M310 163H608 M310 159V167 M608 159V167"/>
+      <path d="M132 19V150 M12 88H252" stroke-dasharray="3 6"/>
+      <path d="M451 19V150 M331 88H571" stroke-dasharray="3 6"/>
+    </g>
+    <g id="anatomy" stroke="#00eeee" stroke-width="3" fill="none" stroke-linejoin="bevel" stroke-linecap="square">
+      <path d="M17 81L77 65L139 61L201 70L258 88 M27 103L48 99L96 112L146 117L207 109L248 96 M114 64L96 81L98 99L120 113L148 111L169 94L163 78"/>
+      <path d="M324 88L382 71L443 61L499 64L557 75L600 88 M324 104L374 113L441 118L508 114L576 103L604 95 M435 64L417 79L417 99L438 113L465 111L486 94L480 76"/>
+    </g>
+    <g id="crosshairs" stroke="#00eeee" stroke-width="1.8" fill="none">
+      <path d="M124 88H140 M132 80V96"/>
+      <path d="M443 88H459 M451 80V96"/>
+    </g>
+    <g id="contour-nodes" fill="#00eeee" opacity="0.9">
+      <rect x="75" y="63" width="4" height="4"/>
+      <rect x="137" y="59" width="4" height="4"/>
+      <rect x="199" y="68" width="4" height="4"/>
+      <rect x="94" y="110" width="4" height="4"/>
+      <rect x="380" y="69" width="4" height="4"/>
+      <rect x="441" y="59" width="4" height="4"/>
+      <rect x="439" y="116" width="4" height="4"/>
+      <rect x="574" y="101" width="4" height="4"/>
+    </g>
+    <g id="measurement-labels" fill="#00eeee" opacity="0.45" font-family="monospace" font-size="7">
+      <text x="28" y="12">OC-L / 05</text>
+      <text x="326" y="12">OC-R / 05</text>
+      <text x="135" y="176" text-anchor="middle">CT / LOW</text>
+      <text x="459" y="176" text-anchor="middle">IPD / REF</text>
+    </g>
+  </g>
+</svg>

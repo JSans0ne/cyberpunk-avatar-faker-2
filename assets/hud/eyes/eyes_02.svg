@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 200" width="620" height="200" role="img" aria-labelledby="title desc">
+  <title id="title">OC–TYPE 02 — DEFINED LID FOLD</title>
+  <desc id="desc">Artist-derived fictional anatomical schematic. Measurements and classifications are illustrative, not biometric data.</desc>
+  <!-- Transparent background. The anatomical paths match the approved preview. -->
+  <g id="classification" fill="#00eeee" opacity="0.45" font-family="monospace" font-size="8">
+    <text x="12" y="10">OC–TYPE 02</text>
+    <text x="608" y="10" text-anchor="end">DEFINED LID FOLD</text>
+  </g>
+  <g transform="translate(0 18)">
+    <g id="reference-guides" stroke="#00eeee" stroke-width="0.7" opacity="0.28" fill="none">
+      <path d="M12 30V18H24 M258 30V18H246 M12 142V154H24 M258 142V154H246 M310 30V18H322 M608 30V18H596 M310 142V154H322 M608 142V154H596"/>
+      <path d="M12 163H258 M12 159V167 M258 159V167 M310 163H608 M310 159V167 M608 159V167"/>
+      <path d="M137 19V150 M17 73H257" stroke-dasharray="3 6"/>
+      <path d="M459 19V150 M339 73H579" stroke-dasharray="3 6"/>
+    </g>
+    <g id="anatomy" stroke="#00eeee" stroke-width="3" fill="none" stroke-linejoin="bevel" stroke-linecap="square">
+      <path d="M22 99L45 68L82 51L130 42L184 43L228 52 M22 99L76 107L145 99L247 84 M39 60L70 37L111 25L160 24L203 35L224 49 M48 118L105 131L163 121L219 98 M117 49L101 64L100 83L116 101 M155 46L171 63L174 81L158 98"/>
+      <path d="M333 64L381 47L439 46L512 53L579 67 M333 91L386 99L478 94L594 91 M344 42L367 21L409 12L452 16L495 32L521 48 M335 119L389 135L444 142L492 130L526 119 M443 49L425 63L425 82L442 95 M480 50L493 65L494 82L478 94"/>
+    </g>
+    <g id="crosshairs" stroke="#00eeee" stroke-width="1.8" fill="none">
+      <path d="M129 73H145 M137 65V81"/>
+      <path d="M451 73H467 M459 65V81"/>
+    </g>
+    <g id="contour-nodes" fill="#00eeee" opacity="0.9">
+      <rect x="43" y="66" width="4" height="4"/>
+      <rect x="128" y="40" width="4" height="4"/>
+      <rect x="182" y="41" width="4" height="4"/>
+      <rect x="74" y="105" width="4" height="4"/>
+      <rect x="379" y="45" width="4" height="4"/>
+      <rect x="510" y="51" width="4" height="4"/>
+      <rect x="476" y="92" width="4" height="4"/>
+      <rect x="442" y="140" width="4" height="4"/>
+    </g>
+    <g id="measurement-labels" fill="#00eeee" opacity="0.45" font-family="monospace" font-size="7">
+      <text x="28" y="12">OC-L / 02</text>
+      <text x="326" y="12">OC-R / 02</text>
+      <text x="135" y="176" text-anchor="middle">PFH / MEDIUM</text>
+      <text x="459" y="176" text-anchor="middle">IPD / REF</text>
+    </g>
+  </g>
+</svg>

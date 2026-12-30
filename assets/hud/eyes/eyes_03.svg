@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 200" width="620" height="200" role="img" aria-labelledby="title desc">
+  <title id="title">OC–TYPE 03 — REDUCED APERTURE</title>
+  <desc id="desc">Artist-derived fictional anatomical schematic. Measurements and classifications are illustrative, not biometric data.</desc>
+  <!-- Transparent background. The anatomical paths match the approved preview. -->
+  <g id="classification" fill="#00eeee" opacity="0.45" font-family="monospace" font-size="8">
+    <text x="12" y="10">OC–TYPE 03</text>
+    <text x="608" y="10" text-anchor="end">REDUCED APERTURE</text>
+  </g>
+  <g transform="translate(0 18)">
+    <g id="reference-guides" stroke="#00eeee" stroke-width="0.7" opacity="0.28" fill="none">
+      <path d="M12 30V18H24 M258 30V18H246 M12 142V154H24 M258 142V154H246 M310 30V18H322 M608 30V18H596 M310 142V154H322 M608 142V154H596"/>
+      <path d="M12 163H258 M12 159V167 M258 159V167 M310 163H608 M310 159V167 M608 159V167"/>
+      <path d="M133 19V150 M13 81H253" stroke-dasharray="3 6"/>
+      <path d="M439 19V150 M319 73H559" stroke-dasharray="3 6"/>
+    </g>
+    <g id="anatomy" stroke="#00eeee" stroke-width="3" fill="none" stroke-linejoin="bevel" stroke-linecap="square">
+      <path d="M18 73L77 70L143 73L207 81L258 94 M58 111L110 117L167 116L222 105 M112 73L116 87L135 93L150 84L151 74"/>
+      <path d="M326 92L377 70L442 58L507 58L596 77 M363 106L422 114L480 110L548 95 M419 62L420 78L437 85L455 76L458 60"/>
+    </g>
+    <g id="crosshairs" stroke="#00eeee" stroke-width="1.8" fill="none">
+      <path d="M125 81H141 M133 73V89"/>
+      <path d="M431 73H447 M439 65V81"/>
+    </g>
+    <g id="contour-nodes" fill="#00eeee" opacity="0.9">
+      <rect x="75" y="68" width="4" height="4"/>
+      <rect x="205" y="79" width="4" height="4"/>
+      <rect x="108" y="115" width="4" height="4"/>
+      <rect x="375" y="68" width="4" height="4"/>
+      <rect x="440" y="56" width="4" height="4"/>
+      <rect x="505" y="56" width="4" height="4"/>
+      <rect x="478" y="108" width="4" height="4"/>
+    </g>
+    <g id="measurement-labels" fill="#00eeee" opacity="0.45" font-family="monospace" font-size="7">
+      <text x="28" y="12">OC-L / 03</text>
+      <text x="326" y="12">OC-R / 03</text>
+      <text x="135" y="176" text-anchor="middle">PFH / LOW</text>
+      <text x="459" y="176" text-anchor="middle">IPD / REF</text>
+    </g>
+  </g>
+</svg>

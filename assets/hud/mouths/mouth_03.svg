@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 200" width="620" height="200" role="img" aria-labelledby="title desc">
+  <title id="title">OR–TYPE 03 — SLIGHT ORAL APERTURE</title>
+  <desc id="desc">Artist-derived fictional oral schematic. Classifications and reference markings are illustrative, not biometric data.</desc>
+  <!-- Approved Version C working baseline. Transparent background. Preserve approved geometry. -->
+  <g id="classification" fill="#00eeee" opacity="0.6" font-family="monospace" font-size="9">
+    <text x="12" y="12">OR–TYPE 03</text>
+    <text x="608" y="12" text-anchor="end">SLIGHT ORAL APERTURE</text>
+  </g>
+  <g transform="translate(0 18)">
+    <g id="reference-guides" stroke="#00eeee" stroke-width="0.7" opacity="0.28" fill="none">
+      <path d="M18 30V18H30 M602 30V18H590 M18 142V154H30 M602 142V154H590 M90 163H530 M90 159V167 M530 159V167"/>
+      <path d="M310 20V150 M92 96H528" stroke-dasharray="3 6"/>
+    </g>
+    <path id="anatomy" d="M121 111L164 80L207 59L227 55L252 63L278 64L302 59L338 48L374 59L422 69L466 84L502 105 M117 114L165 100L211 89L249 85L299 88L345 90L391 94L448 103L526 115 M173 103L221 107L269 109L322 109L369 105L413 100 M139 121L181 137L229 149L276 155L315 156L360 149L411 137L455 123L491 112" stroke="#00eeee" stroke-width="3" stroke-linejoin="bevel" stroke-linecap="square" fill="none"/>
+    <g id="contour-nodes" fill="#00eeee">
+      <rect x="225" y="53" width="4" height="4"/>
+      <rect x="336" y="46" width="4" height="4"/>
+      <rect x="247" y="83" width="4" height="4"/>
+      <rect x="320" y="107" width="4" height="4"/>
+      <rect x="313" y="154" width="4" height="4"/>
+      <rect x="453" y="121" width="4" height="4"/>
+    </g>
+    <g id="measurement-labels" fill="#00eeee" opacity="0.5" font-family="monospace" font-size="8">
+      <text x="200" y="176" text-anchor="middle">APERTURE / SLIGHT</text>
+      <text x="420" y="176" text-anchor="middle">VERMILION / DEFINED</text>
+    </g>
+  </g>
+</svg>

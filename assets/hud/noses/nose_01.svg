@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 266" width="420" height="266" role="img" aria-labelledby="title desc">
+  <title id="title">NS–TYPE 01 — ASYMMETRIC LONG DORSUM</title>
+  <desc id="desc">Artist-derived fictional nasal schematic. Classifications and reference markings are illustrative, not biometric data.</desc>
+  <!-- Approved Version C. Transparent background. Preserve the approved geometry. -->
+  <g id="classification" fill="#00eeee" font-family="monospace">
+    <text x="12" y="14" font-size="10" opacity="0.85">NS–TYPE 01</text>
+    <text x="408" y="14" text-anchor="end" font-size="8" opacity="0.5">ASYMMETRIC LONG DORSUM</text>
+  </g>
+  <g id="reference-guides" stroke="#00eeee" stroke-width="0.65" opacity="0.28" fill="none">
+    <path d="M100 44V34H112 M308 34H320V44 M100 232V242H112 M308 242H320V232"/>
+    <path d="M210 34V242 M100 188H320" stroke-dasharray="3 6"/>
+    <path d="M100 248H320 M100 244V252 M320 244V252"/>
+  </g>
+  <g transform="translate(66 3) scale(0.43)">
+    <path id="anatomy" d="M363 60 L362 195 L371 321 L430 400 L453 447 L443 484 L414 504 L355 511 L282 505 L249 486 L237 459 M203 424 L179 431 L165 453 L180 473 L201 480 M470 436 L493 451 L493 467 L472 483" stroke="#00eeee" stroke-width="5.8" stroke-linejoin="bevel" stroke-linecap="square" fill="none"/>
+    <g id="contour-nodes" fill="#00eeee">
+      <rect x="367.2790698" y="317.2790698" width="7.441860465" height="7.441860465"/>
+      <rect x="449.2790698" y="443.2790698" width="7.441860465" height="7.441860465"/>
+      <rect x="410.2790698" y="500.2790698" width="7.441860465" height="7.441860465"/>
+      <rect x="278.2790698" y="501.2790698" width="7.441860465" height="7.441860465"/>
+      <rect x="161.2790698" y="449.2790698" width="7.441860465" height="7.441860465"/>
+      <rect x="489.2790698" y="463.2790698" width="7.441860465" height="7.441860465"/>
+    </g>
+  </g>
+  <text id="measurement-label" x="210" y="261" text-anchor="middle" fill="#00eeee" opacity="0.45" font-size="7" font-family="monospace">DORSUM / BASE CONTOUR</text>
+</svg>
