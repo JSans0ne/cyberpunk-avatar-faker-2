@@ -1,5 +1,5 @@
-// Original Claude artwork, preserved verbatim.
-const faceParts = {
+// Original Claude artwork, preserved verbatim for the PNG renderer.
+const exportParts = {
   eyes: [
     { type: 'male', svg: 'M25,45 L28,42 L32,40 L38,39 L45,39 L50,40 L52,42 M52,42 L52,48 L50,50 L45,51 L38,51 L32,50 L28,48 L25,45 M30,44 L33,43 L38,42 L43,42 L47,43 L49,44 M68,45 L71,42 L75,40 L81,39 L88,39 L93,40 L95,42 M95,42 L95,48 L93,50 L88,51 L81,51 L75,50 L71,48 L68,45 M73,44 L76,43 L81,42 L86,42 L90,43 L92,44', fill: 'M35,45 L40,46 L45,46 L48,45 M78,45 L83,46 L88,46 L91,45' },
     { type: 'male', svg: 'M28,42 L32,40 L40,39 L48,39 L54,40 L56,42 L56,46 L54,48 L48,49 L40,49 L32,48 L28,46 Z M35,43 L42,42 L48,43 L52,45 M64,42 L68,40 L76,39 L84,39 L90,40 L92,42 L92,46 L90,48 L84,49 L76,49 L68,48 L64,46 Z M71,43 L78,42 L84,43 L88,45', fill: 'M32,44 L40,44 L48,44 L52,46 M68,44 L76,44 L84,44 L88,46' },
@@ -22,3 +22,13 @@ const faceParts = {
     { type: 'female', svg: 'M42,86 Q50,84 58,84 Q66,84 74,86 Q78,88 78,92 Q78,95 74,97 Q68,98 60,98 Q52,98 46,97 Q42,95 42,92 Q42,88 42,86 M46,88 Q52,86 58,86 Q64,86 70,88 Q74,90 72,93 Q66,95 60,95 Q54,95 48,93 Q44,90 46,88 M50,90 L56,91 L62,91 L68,90', fill: 'M52,89 Q58,88 64,89 Q68,91 64,92 Q58,93 52,92 Q48,91 52,89' }
   ]
 };
+
+// Selection indices and avatar IDs stay zero-based. The approved files use 01–05.
+const hudFolders = { eyes: 'eyes', nose: 'noses', mouth: 'mouths' };
+const faceParts = {};
+for (const [name, parts] of Object.entries(exportParts)) {
+  faceParts[name] = parts.map((exportPart, index) => {
+    const id = String(index + 1).padStart(2, '0');
+    return { id, hudSrc: `assets/hud/${hudFolders[name]}/${name}_${id}.svg`, exportPart };
+  });
+}

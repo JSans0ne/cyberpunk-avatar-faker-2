@@ -6,14 +6,6 @@ for (const name of Object.keys(faceParts)) {
   const section = template.content.firstElementChild.cloneNode(true);
   section.id = `section-${name}`;
   section.querySelector('.part-name').textContent = name.toUpperCase();
-  section.querySelector('.artwork svg').setAttribute('aria-label', `Selected ${name}`);
-
-  // Each selector needs a unique SVG filter reference.
-  const glowId = `glow-${name}`;
-  section.querySelector('filter').id = glowId;
-  for (const path of section.querySelectorAll('.part-fill, .part-outline')) {
-    path.setAttribute('filter', `url(#${glowId})`);
-  }
 
   const prev = section.querySelector('.prev');
   const next = section.querySelector('.next');
@@ -32,25 +24,9 @@ function selectedPart(name) {
 
 function renderPart(name) {
   const part = selectedPart(name);
-  const section = document.getElementById(`section-${name}`);
-
-  const fill = section.querySelector('.part-fill');
-  const outline = section.querySelector('.part-outline');
-
-  fill.setAttribute('d', part.fill || '');
-  outline.setAttribute('d', part.svg);
-
-  // Calculate the center of the selected facial feature.
-  const bounds = outline.getBBox();
-
-  const offsetX = 60 - (bounds.x + bounds.width / 2);
-  const offsetY = 50 - (bounds.y + bounds.height / 2);
-
-  // Center the feature within its presentation circle.
-  const transform = `translate(${offsetX}, ${offsetY})`;
-
-  fill.setAttribute('transform', transform);
-  outline.setAttribute('transform', transform);
+  const artwork = document.querySelector(`#section-${name} .artwork`);
+  artwork.alt = `Selected ${name}, type ${part.id}`;
+  artwork.src = part.hudSrc;
 }
 
 function changePart(name, direction) {
@@ -62,7 +38,7 @@ function changePart(name, direction) {
 }
 
 document.getElementById('download').addEventListener('click', () => {
-  downloadAvatar(Object.keys(faceParts).map(selectedPart));
+  downloadAvatar(Object.keys(faceParts).map(name => selectedPart(name).exportPart));
 });
 
 const cameraVideo = document.getElementById('camera-preview');
