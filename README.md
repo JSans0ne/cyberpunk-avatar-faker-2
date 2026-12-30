@@ -1,403 +1,266 @@
+# Cyberpunk Avatar Faker V2
 
-# CYBERPUNK AVATAR FAKER — V2
+**Repository:** `cyberpunk-avatar-faker-2`  
+**Development status:** Phase 5A — facial schematic artwork approved; application integration pending  
+**Last updated:** December 29, 2026
 
-## 01. Creative Concept
+## 1. Creative concept
 
-An interactive identity fabrication terminal situated within
-a fictional cyberpunk dystopia, where individuals construct
-false digital identities in response to pervasive surveillance.
+Cyberpunk Avatar Faker is an interactive experience presented as a hacked identity-fabrication terminal in a fictional cyberpunk dystopia. In a world of pervasive facial identification and surveillance, the audience constructs a synthetic identity by selecting from a library of facial configurations.
 
-V2 introduces the audience's live image into the experience
-while maintaining a separation between their actual identity
-and the fabricated avatar they construct.
+> The Avatar Faker has analyzed an immense database of human faces, identifying recurring anatomical characteristics and consolidating their variations into five representative configurations for each facial feature. The HUD displays the machine's schematic interpretation of these configurations, while the downloaded avatar represents its biological reconstruction of them.
 
-The interface should feel like stolen, hacked, unfinished
-identity fabrication technology.
+This is the fictional premise of the experience, not a description of an actual facial database or analysis performed by the application. The artwork is derived from original hand drawings. The application does not perform facial recognition, biometric analysis, identity verification or real-world identity evasion.
 
-This project is a fictional artistic experience, not a tool
-for real-world identity verification circumvention.
+The creative distinction between the two representations is fundamental:
 
+- **HUD — schematic interpretation:** primitive technical imaging, angular anatomical contours, computational classifications and reference markings. The machine expresses its understanding of human anatomy through a simplified visual language.
+- **Downloaded avatar — biological reconstruction:** the same selected configurations assembled into a more biological, monochromatic portrait. The machine attempts to reconstruct a recognizable human face from its schematic understanding.
 
-## 02. Development Philosophy
+The finished portrait should resemble an ordinary fictional license or security-badge photograph, with subtle, benign anatomical variation rather than exaggerated expressions or mechanical anatomy. The selected configuration must remain recognizable in its reconstructed form. The visual payoff comes from the quality of assembly and reconstruction, not from unexpected changes to anatomy.
 
-FUNCTIONALITY FIRST. CREATIVE DESIGN SECOND.
+## 2. Version history and scope
 
-- Preserve V1 as an independent, playable project.
-- Develop V2 in its own repository.
-- Test each development phase before proceeding.
-- Preserve successful milestones through Git.
-- Maintain modular and independently replaceable systems.
-- Avoid unnecessary dependencies and complexity.
-- Introduce placeholders only when functionally necessary.
-- Do not implement later phases prematurely.
-- Preserve approved functionality during creative development.
+V1 (`cyberpunk-avatar-faker`) is an independently playable historical experience, recovered from an original Claude React project and implemented using browser-native HTML, CSS and JavaScript. Preserve it in its separate repository.
 
+V2 (`cyberpunk-avatar-faker-2`) builds on that foundation with modular code, optional live webcam footage, surveillance-inspired image processing, original facial artwork and an eventual redesign of the fictional terminal.
 
-## 03. Intended User Experience
+Five eye configurations, five nasal configurations and five oral configurations yield **125 possible avatars**. Each feature has an independent selector. The selected configurations share a common selection state with the export renderer.
 
-- The user enters the identity fabrication terminal.
-- The user optionally authorizes webcam access.
-- Live webcam footage appears behind the interface.
-- The RIPLEY image treatment processes the live footage.
-- The user independently selects eyes, nose, and mouth.
-- Selected facial elements appear over the webcam footage.
-- Facial elements remain in fixed interface positions.
-- The user may physically align their face with the elements
-  but is not required to do so.
-- The user downloads an assembled fictional avatar.
-- The downloaded avatar contains no webcam imagery.
+V2 is a browser-native project. No React, Node.js runtime, Python backend or new application dependencies are required for the established experience. Use a local web server, such as VS Code Live Server, for development and testing. Camera access requires a secure context (localhost or HTTPS).
 
+## 3. Current application architecture
 
-## 04. Visual Direction
+| File | Responsibility |
+|---|---|
+| `index.html` | Application structure and existing HUD controls |
+| `style.css` | HUD presentation, responsive layout and visual styling |
+| `main.js` | Application coordination, selection state and interaction |
+| `face-parts.js` | Facial configuration definitions and feature rendering |
+| `export.js` | Avatar composition and PNG download |
+| `webcam.js` | Optional camera access, video lifecycle and preview |
+| `filters.js` | RIPLEY-inspired image-processing pipeline and adjustable settings |
+| `README.md` | Living project specification, status, creative direction and development roadmap |
+| `AGENTS.md` | Persistent coding-agent instructions |
 
-### HUD Facial Artwork
+The responsibilities above describe the established modular structure; inspect the actual current files before changing interfaces or implementation. Preserve separation between selection state, HUD artwork, camera rendering, image processing and export rendering.
 
-- Hand-drawn anatomy digitized through primitive technology.
-- Schematic, technical, and imperfect line drawings.
-- Retain the human characteristics of the original drawings.
-- Preserve the abnormal separation between eyes, nose,
-  and mouth established in V1.
-- Retain the existing cyan and orange interface palette
-  until the broader HUD redesign.
+### Established behavior to preserve
 
-### Downloaded Avatar
+- Independent selectors for eyes, nose and mouth; five configurations per feature; selection ID and existing download functionality.
+- Feature previews positioned independently and intentionally separated vertically over the optional webcam image. The audience may align their face physically or choose not to do so.
+- No face tracking, recognition, automatic alignment or morphing.
+- A 600 × 600 PNG avatar export on black, independent of webcam footage, camera permission and filter state. No HUD controls, classification text, guides or other interface graphics in the export.
+- Full usability without a camera. Preserve responsive presentation and the current functioning application while developing the artwork.
 
-- Assemble the selected facial elements into a complete face.
-- Black background.
-- More natural anatomical spacing than the selection interface.
-- Preserve an element of surprise in the assembled result.
-- Upgrade the facial artwork to a soft, low-resolution,
-  frosted raster aesthetic.
-- Use a monochromatic cyan or ALIEN-inspired green treatment.
-- Final monochromatic palette remains to be selected.
-- No natural skin tones or individually colored facial features.
-- Avoid literal robotic anatomy or exposed machinery.
+## 4. Webcam and RIPLEY image processing
 
-### Artistic References
+### Webcam
 
-- Rounded, low-resolution pixels inspired by DOOM-era portraits.
-- Frosted, pixelated photographic qualities inspired by
-  Terminator imagery.
-- Primitive digital imaging technology.
-- Dithering and degraded digital textures.
-- Hacked, salvaged, unfinished visual systems.
+Phase 2 is implemented and approved following physical webcam testing.
 
+- Explicit temporary camera on/off control and native browser permission prompt.
+- Video only; no microphone access.
+- Local processing only; no recording, storage or transmission of webcam footage.
+- Centered, mirrored, responsive video behind the HUD; reported preview opacity is 60%.
+- Release camera resources when switched off and handle denied permission or unavailable hardware gracefully.
+- The eventual branded authorization screen must initiate, not replace or imitate, the browser's actual permission mechanism and must preserve accurate privacy information.
 
-## 05. Development Roadmap
+### RIPLEY
 
-### Phase 1 — Foundation
-STATUS: COMPLETE
+Phase 3 adapts the RIPLEY preset from Pete Hottelet's [Yautja](https://github.com/petehottelet/yautja) into a lightweight, real-time browser filter.
 
-- Established independent V2 repository.
-- Preserved original V1 application.
-- Separated application into modular files.
-- Preserved existing appearance and functionality.
-- Verified all 125 avatar combinations.
-- Completed automated Chrome and manual browser testing.
+The implementation uses the original six-stop palette, spatial smoothing and thermal-like banding driven by image luminance and color approximations. It is not thermal imaging or anatomical segmentation. Bright background objects can appear warm.
 
+The filter is enabled by default, with a temporary comparison checkbox. `ripleySettings` in `filters.js` exposes controls for resolution, contrast, warmth, gamma, smoothing, banding and palette. Previously reported processing-grid resolution was 256 pixels; simulated Chrome tests reported approximately 4.85–6.31 ms per frame at 20/30 fps. These are historical test results, not new performance guarantees.
 
-### Phase 2 — Webcam Integration
-STATUS: COMPLETE
+Physical testing identified loss of shadow detail under low-light and backlit conditions. Functional behavior is approved; visual refinement is deferred to Phase 5D. Do not adjust the filter during Phase 5A asset integration.
 
-- Implemented browser-based webcam access.
-- Introduced mirrored, responsive live video behind the HUD.
-- Established fixed facial element positioning.
-- Implemented camera authorization and deactivation.
-- Preserved avatar creation without webcam access.
-- Established local-only video processing.
-- Verified physical webcam functionality.
-- Retained existing HUD and avatar export functionality.
+## 5. Phase 5A — original facial schematic artwork
 
+### Approved visual language
 
-### Phase 3 — RIPLEY Image Processing
-STATUS: FUNCTIONALLY COMPLETE
+All 15 original facial schematic assets have been developed and approved for the current baseline. Each derives from an original hand-drawn configuration by Jonas Sansone. The drawings establish anatomical variation; the HUD does not derive configurations from a real population dataset.
 
-- Adapted Yautja's RIPLEY treatment for browser-based
-  JavaScript processing.
-- Preserved the original six-stop RIPLEY palette.
-- Established modular and interchangeable filter architecture.
-- Introduced adjustable processing parameters.
-- Implemented a temporary RIPLEY comparison checkbox.
-- Enabled RIPLEY by default.
-- Verified real-time processing and physical webcam operation.
-- Preserved existing webcam opacity and positioning.
+The visual language combines angular digitization with primitive machine reconstruction. The successful **Version C — Essential Contour** approach retains the distinctive anatomy of each drawing while removing redundant sketch strokes and unnecessary detail. Angular segmentation is selective, not a requirement to replace every contour with an aggressively geometric shape.
 
-Implementation distinction:
+The eyes established the reference style. The noses and mouths extend it with feature-specific contours and technical classifications. Preserve genuine variations and slight asymmetries. Do not introduce invented internal structures, impose uniform symmetry, or add generic geometric embellishments. Retain neutral or benign facial attitudes and compatibility with a forward-facing portrait.
 
-The browser adaptation uses lightweight luminance and color
-calculations rather than the original subject segmentation
-and anatomical heat-mapping systems.
+Shared artwork characteristics:
 
-Bright background objects may therefore appear warm.
+- Cyan anatomy (`#00eeee`), using open segmented paths and selective angular contours.
+- Beveled joins, square caps and consistent relative line weight.
+- Faint dashed axes, reference brackets and sparse square contour nodes.
+- Small monospace classifiers and feature-specific anatomical descriptors; secondary to the anatomy.
+- Transparent SVG backgrounds. Black backgrounds are for review presentation, not part of the production SVG assets.
+- Eye-center `+` markers intentionally retained as iris crosshairs. Do not add ocular crosshairs or pupil-like structures to unrelated features.
 
-Initial testing revealed reduced facial visibility in low
-light and backlit conditions.
+Classifiers are fictional computational archetypes using descriptive anatomical language. They are not real scientific categories, diagnoses or demographic classifications. Do not associate feature shapes with race, ethnicity, ancestry, personality or trustworthiness.
 
-Visual refinement is deferred until Phase 5D.
+### Approved asset library
 
+Expected repository locations (verify local extraction and file names before integration):
 
-### Phase 4 — Avatar Export
-STATUS: COMPLETE
-
-- Verified independent avatar composition and PNG download.
-- Preserved the original 600 x 600 export resolution.
-- Verified all 125 original avatar combinations.
-- Verified identical exports with the camera and filter
-  enabled or disabled.
-- Confirmed that webcam imagery and HUD graphics are excluded.
-
-Export testing will be repeated when upgraded raster
-artwork is introduced.
-
-Safari and Firefox remain unverified.
-
-
-### Phase 5 — Creative Visual Development
-STATUS: IN DEVELOPMENT
-
-#### 5A — HUD Facial Artwork
-
-CURRENT PRIORITY
-
-- The artist will produce original hand-drawn facial features.
-- Initially retain five eyes, five noses, and five mouths.
-- Convert the drawings into simplified SVG line artwork.
-- Preserve the anatomical personality and imperfections
-  of the original drawings.
-- Establish a schematic, technical, primitive digitized look.
-- Preserve independent selection and abnormal spacing.
-- Do not redesign the broader HUD at this stage.
-
-Do not create replacement facial artwork until the artist
-has supplied the original drawings.
-
-
-#### 5B — Raster Avatar Artwork
-
-- Use the original hand-drawn features as the anatomical basis
-  for corresponding raster artwork.
-- Create a separate export asset for each selectable feature.
-- Develop a frosted, pixel-soft, low-resolution appearance.
-- Explore rounded pixels, dithering, and degraded textures.
-- Maintain monochromatic cyan or ALIEN-inspired green imagery.
-- Avoid naturalistic coloring.
-- Use transparent PNG assets where appropriate.
-- Assemble selected features into a complete face on black.
-- Preserve the visual surprise of the downloaded result.
-- Verify correspondence between HUD selections and exports.
-- Test all possible feature combinations for composition
-  and download functionality.
-
-
-#### 5C — HUD Redesign
-
-- Redesign the broader interface.
-- Refine typography, layout, text, and controls.
-- Establish the hacked, stolen, unfinished visual identity.
-- Preserve the separation of facial feature selections.
-- Preserve previously verified application functionality.
-
-
-#### 5D — RIPLEY Refinement
-
-- Evaluate RIPLEY under daylight, low light, and backlighting.
-- Explore shadow recovery, adaptive exposure, gamma,
-  and preview opacity to preserve facial visibility.
-- Maintain the distinctive RIPLEY palette and degraded
-  imaging aesthetic.
-- Avoid requiring specific environmental lighting.
-- Preserve real-time performance.
-
-
-### Phase 6 — Atmospheric Graphics
-STATUS: DEFERRED
-
-- Introduce independent scanning graphics.
-- Explore intermittent lines and changing numerical readouts.
-- Introduce meaningless computational activity and code.
-- Explore temporary striped bars and visual obstructions.
-- Create the impression of facial analysis without requiring
-  actual biometric analysis.
-- Keep atmospheric graphics independent of core functionality.
-- Maintain interface readability and performance.
-
-
-### Phase 7 — Branded Webcam Authorization
-STATUS: DEFERRED
-
-Complete after the overall V2 visual identity is established.
-
-- Replace the functional authorization placeholder.
-- Integrate authorization into the established branding.
-- Preserve verified camera permission logic.
-- Trigger the browser's native permission request through
-  explicit user interaction.
-- Maintain genuine transparency regarding webcam access.
-
-
-## 06. Application Architecture
-
-index.html
-    Interface structure and editable text.
-
-style.css
-    HUD design, layout, typography, colors, and styling.
-
-main.js
-    Application interaction, selection state, and coordination.
-
-webcam.js
-    Camera authorization, activation, deactivation,
-    and video input.
-
-filters.js
-    RIPLEY and future interchangeable video treatments.
-
-face-parts.js
-    Facial feature definitions, artwork, and selection data.
-
-export.js
-    Independent avatar composition, rendering, and download.
-
-
-### Proposed Artwork Directory Structure
-
-To be established when original drawings are available.
-
-reference-drawings/
-    eyes/
-    noses/
-    mouths/
-
+```text
 assets/
-    hud/
-        eyes/
-        noses/
-        mouths/
-    export/
-        eyes/
-        noses/
-        mouths/
+  hud/
+    eyes/
+      eyes_01.svg
+      eyes_02.svg
+      eyes_03.svg
+      eyes_04.svg
+      eyes_05.svg
+    noses/
+      nose_01.svg
+      nose_02.svg
+      nose_03.svg
+      nose_04.svg
+      nose_05.svg
+    mouths/
+      mouth_01.svg
+      mouth_02.svg
+      mouth_03.svg
+      mouth_04.svg
+      mouth_05.svg
+```
 
+The asset filenames and visible descriptors below match the finalized SVG packages. Use stable feature identities 01–05 for the mapping between each selector and its corresponding artwork. Preserve the application's existing selection-index conventions when implementing the mapping.
 
-### Artwork Pipeline
+#### Ocular — `OC–TYPE`
 
-1. Artist produces original hand-drawn facial features.
-2. Original drawings are digitally imported and preserved.
-3. Drawings are converted into schematic SVG line artwork
-   for the HUD.
-4. Corresponding raster artwork is developed for export.
-5. HUD and export assets are linked through shared feature IDs.
-6. Selected features are assembled into downloadable avatars.
-7. All feature combinations are tested.
+| File | Classifier | Defining configuration |
+|---|---|---|
+| `eyes_01.svg` | OC–TYPE 01 | ASYMMETRIC CONTOUR |
+| `eyes_02.svg` | OC–TYPE 02 | DEFINED LID FOLD |
+| `eyes_03.svg` | OC–TYPE 03 | REDUCED APERTURE |
+| `eyes_04.svg` | OC–TYPE 04 | ROUNDED APERTURE |
+| `eyes_05.svg` | OC–TYPE 05 | LOW INCLINATION |
 
+Eye assets use a `620 × 200` viewBox, anatomy stroke width 3 and iris crosshair stroke width 1.8. The eye pairs retain characteristic contour differences and common horizontal alignment. Types 02 and 04 have centered iris markers; Type 05 uses relaxed, low-inclination contours rather than aggressive converging angles. Technical labels include PFW (palpebral fissure width), PFH (palpebral fissure height), CT (canthal tilt) and IPD (interpupillary distance). Illustrative values and classifications are fictional.
 
-### Architectural Requirements
+#### Nasal — `NS–TYPE`
 
-- Maintain shared selection state for HUD and export.
-- Allow each facial feature to have two independent visual
-  representations: HUD artwork and export artwork.
-- Keep original reference drawings separate from final assets.
-- Keep artwork replaceable without rewriting selection logic.
-- Keep webcam processing independent of avatar export.
-- Keep filters and their parameters interchangeable.
-- Keep interface text easily editable.
-- Keep decorative graphics independent of functional controls.
-- Allow placeholders to be replaced without restructuring
-  underlying application logic.
+| File | Classifier | Defining configuration |
+|---|---|---|
+| `nose_01.svg` | NS–TYPE 01 | ASYMMETRIC LONG DORSUM |
+| `nose_02.svg` | NS–TYPE 02 | BROAD ALAR BASE |
+| `nose_03.svg` | NS–TYPE 03 | SHALLOW BASE |
+| `nose_04.svg` | NS–TYPE 04 | COMPACT TIP |
+| `nose_05.svg` | NS–TYPE 05 | TAPERED CONTOUR |
 
+Nasal assets use a `420 × 266` viewBox and approximately 2.5 units of visual anatomy stroke weight. Type 01 retains the original drawing's distinctive single-sided long bridge and asymmetric rounded tip; Type 02 preserves two uneven bridge marks and a broad alar base; Type 03 retains the minimal shallow contour without an invented bridge; Type 04 retains the compact central tip and separate small nostril marks; Type 05 retains its unequal elongated bridge marks and tapered outline without interior nostril arrows.
 
-## 07. Webcam Authorization and Privacy
+The earlier symmetrical, excessively geometric nasal experiments were rejected. Use only the approved Version C SVGs; do not regenerate or substitute earlier drafts.
 
-- Request camera access only after explicit user interaction.
-- Use the browser's getUserMedia() API.
-- Request video access only, not microphone access.
-- Process webcam footage locally within the browser.
-- Do not record, store, or transmit webcam footage.
-- Allow users to deactivate the camera.
-- Properly release camera resources when deactivated.
-- Handle denied permissions and unavailable cameras gracefully.
-- Allow avatar creation without webcam access.
-- Never include webcam imagery in downloaded avatars.
-- Support localhost during development and HTTPS when published.
+#### Oral — `OR–TYPE`
 
-The browser's native camera permission interface cannot
-be replaced by custom project branding.
+| File | Classifier | Defining configuration |
+|---|---|---|
+| `mouth_01.svg` | OR–TYPE 01 | FULL TAPERED CONTOUR |
+| `mouth_02.svg` | OR–TYPE 02 | FULL LOWER LIP |
+| `mouth_03.svg` | OR–TYPE 03 | SLIGHT ORAL APERTURE |
+| `mouth_04.svg` | OR–TYPE 04 | REDUCED LIP HEIGHT |
+| `mouth_05.svg` | OR–TYPE 05 | CENTRAL LIP FULLNESS |
 
+Oral assets use a `620 × 200` viewBox and anatomy stroke width 3. Preserve lip contours, relative upper/lower fullness, aperture and commissure geometry. Original interior sketch hatching is intentionally removed. Mouth 03 retains a slight aperture; Mouth 04 has a long, low-profile configuration; Mouth 05 retains the defined central upper-lip contour. The five mouths are approved as the current baseline, subject to future creative refinement only if explicitly requested.
 
-## 08. Development Environment
+### Artwork development workflow
 
-- Visual Studio Code
-- OpenAI Codex
-- HTML, CSS, and JavaScript
-- SVG and PNG artwork
-- Live Server
-- GitHub Desktop
-- GitHub
+Original drawings, approved HUD SVGs and future raster assets are distinct materials. Preserve the originals and finalized SVG geometry. Review actual vector paths or direct renders of those paths, not generated approximations. Do not ask Codex to redesign approved anatomy during integration.
 
+## 6. Immediate development task — Phase 5A integration
 
-## 09. V2 Scope Limitations
+**Status:** all 15 SVG designs approved and packaged; integration into the running V2 application has not yet been confirmed. The combined asset family and its appearance in the real HUD still require review.
 
-The following are outside the scope of V2:
+When authorized to implement Phase 5A:
 
-- Facial tracking
-- Facial recognition
-- Biometric identification
-- Facial morphing
-- Webcam recording
-- Webcam image inclusion in downloaded avatars
-- Real-world identity verification circumvention
-- TouchDesigner integration
+1. Read this README and the current `AGENTS.md`. Inspect the actual repository and asset folders. Report missing assets or conflicting implementation details rather than inventing replacements.
+2. Review the 15 finalized SVGs together and confirm that their classifiers, paths, transparency and filenames match the approved library.
+3. Connect the existing five choices per selector to the corresponding SVG assets. Preserve selection state, selection IDs, existing interaction and the independent rendering architecture.
+4. Display the actual approved SVGs in the existing HUD. Retain their intrinsic aspect ratios, center each feature independently and preserve appropriate relative scale and line weight. The nasal viewBox differs from those of the eyes and mouths; do not stretch all assets into an identical aspect ratio.
+5. Keep the classification text, dashed guides, brackets, nodes and iris crosshairs included in the source assets. Do not recolor, trace, redraw, crop out or otherwise redesign approved artwork. Restrict any necessary layout changes to integration and fit; broader HUD redesign is Phase 5C.
+6. Preserve the existing avatar export artwork and composition during this phase. The new HUD SVGs contain technical annotations and must not replace the current export paths wholesale. If both currently share rendering definitions, separate the HUD asset mapping from the existing export representation without changing export behavior or feature identity.
+7. Preserve camera access, preview, RIPLEY processing, responsive behavior and operation without a webcam.
 
+### Phase 5A acceptance checks
 
-## 10. Development and Archival Workflow
+- Confirm all 15 SVG files resolve and render; inspect every feature choice in the real application.
+- Verify centering, aspect ratio, visible anatomy, guide markings, clipping and relative visual weight at desktop and mobile viewport sizes.
+- Verify independent selection, stable IDs and correct mappings for all 125 combinations.
+- Retest existing 600 × 600 PNG downloads across all 125 combinations against the previous export baseline where available. HUD changes must not leak labels, guides, webcam imagery or other interface graphics into the export.
+- Test camera off/on, filter off/on, camera-denied/unavailable behavior and camera resource release; preserve previous behavior. Distinguish simulated checks from physical webcam tests.
+- Report actual tests, failures, changed files and remaining manual checks. Review the running application through Live Server with Jonas.
 
-README.md
-    Current creative direction, approved requirements,
-    technical constraints, and development roadmap.
+Stop after Phase 5A integration and testing. Do not begin raster artwork, broader HUD redesign, filter refinements or atmospheric scanning effects. Do not commit, push, publish or alter GitHub Pages settings without explicit approval.
 
-AGENTS.md
-    Persistent instructions governing Codex's approach
-    to implementing and modifying the application.
+## 7. Subsequent creative development
 
-Git Commits
-    Historical record of completed and tested developments.
+### Phase 5B — biological reconstruction and raster export
 
-Original Artwork
-    Preserve artist-created reference drawings independently
-    of processed HUD and export assets.
+Not started. Develop one corresponding raster feature for each approved schematic, maintaining recognizable anatomical continuity between the selector and the downloaded portrait.
 
-Maintain this README as a consolidated living document.
-When approved decisions change, revise the relevant section.
+The intended reconstruction is a monochromatic, biological-looking image on black, with a soft, frosty, low-resolution or chunky-pixel photographic texture. References are the imaging texture of Terminator (not exposed robot anatomy) and the rounded pixel qualities of classic DOOM portraits (not aggressive or screaming expressions).
 
-Distinguish planned functionality from completed work.
+Approved constraints and unresolved decisions:
 
-Do not treat the roadmap as authorization to implement
-every phase simultaneously.
+- One monochromatic palette: cyan or ALIEN-inspired green. Final color choice remains unresolved.
+- No natural skin tones, individually colored irises, exposed mechanical anatomy or unexpected changes to the chosen feature's shape.
+- Neutral or benign facial attitudes, suitable for a fictional identification portrait.
+- Corresponding HUD SVG and transparent raster artwork keyed by the same stable feature identity. Exact raster dimensions, asset paths, framing and blending strategy to be decided through an initial prototype.
+- Test an initial example before developing all 15 raster assets. Do not batch-create the library before the visual language is approved.
+- Preserve the 600 × 600 PNG export size unless a change is explicitly approved. The final export must contain only the assembled fictional avatar on black, independent of the webcam and technical HUD graphics.
+- Retest all 125 combinations and actual downloads after implementation.
 
+### Phase 5C — broader HUD visual design
 
-## 11. External References and Attribution
+Redesign the larger terminal interface after schematic and reconstruction artwork are established. Develop the overall layout, typography, interface wording, controls, visual hierarchy and worldbuilding presentation. The existing layout is a functional foundation, not the final design.
 
-### Yautja — Pete Hottelet
+### Phase 5D — RIPLEY visual refinement
 
-https://github.com/petehottelet/yautja
+Review the filter in daylight, low light and backlit conditions. Evaluate shadow recovery, exposure, gamma, opacity and other settings as appropriate. Preserve the real-time performance, source license and local processing architecture. These are potential refinements, not implemented changes.
 
-Copyright (c) 2026 Pete Hottelet
-Licensed under the MIT License.
+### Phase 6 — independent atmospheric graphics
 
-The RIPLEY webcam treatment in Cyberpunk Avatar Faker V2
-is adapted from Yautja's original RIPLEY palette and
-thermal image-processing techniques.
+Develop intermittent scanning lines, fictional code, numerical readouts and striped obstructions as atmosphere, independent of actual biometric measurements or face tracking. Exact visual behavior remains to be developed and approved.
 
-The implementation has been adapted for real-time,
-browser-based JavaScript processing without Python,
-machine learning models, or external dependencies.
+### Phase 7 — branded camera authorization
 
-The original copyright and MIT license are retained
-within filters.js.
+Develop a custom in-world authorization experience only after the terminal's visual identity is established. It must trigger the real browser camera permission mechanism, accurately explain privacy behavior and retain full operation without camera access.
 
-Original license:
-https://github.com/petehottelet/yautja/blob/main/LICENSE
+TouchDesigner integration, actual biometric recognition, facial tracking, morphing and webcam-based export are outside V2's current scope.
 
-Additional public attribution will be included on the
-portfolio website when the project is published.
+## 8. Development status and validation record
+
+| Phase | Status as of December 29, 2026 |
+|---|---|
+| 1 — Modular foundation | Implemented, manually tested and approved; baseline committed as previously reported. |
+| 2 — Webcam integration | Implemented and approved after physical webcam testing. |
+| 3 — RIPLEY processing | Functionally implemented and approved; appearance refinement deferred. |
+| 4 — Avatar export | Existing PNG export implemented and approved; retest following artwork integration. |
+| 5A — Facial schematic artwork | **15/15 assets approved and packaged. Application integration and combined HUD review pending.** |
+| 5B — Raster artwork and export assembly | Planned; not started. |
+| 5C — HUD redesign | Deferred. |
+| 5D — RIPLEY refinement | Deferred. |
+| 6 — Atmospheric graphics | Deferred. |
+| 7 — Branded camera authorization | Deferred. |
+
+Before the artwork upgrade, Codex reported regression matches for all 125 original PNG combinations with camera and filter states varied, as well as desktop/mobile layout and camera lifecycle checks. Jonas manually verified webcam operation and downloads. Safari and Firefox remain unverified. These prior tests apply to the earlier application baseline, not to the newly approved artwork integrated into the application.
+
+The current local extraction state, exact Git commit/push state after earlier approvals and deployment state have not been independently audited. Verify these through the actual repository and GitHub Desktop when relevant.
+
+## 9. Collaboration, testing and version control
+
+Work one approved phase at a time. ChatGPT supports creative direction, visual experimentation and assessment; Codex implements and tests within the local repository. Do not interpret a proposed design or roadmap item as permission to implement it.
+
+Read `README.md` and `AGENTS.md` before each new implementation task. Preserve approved functionality and unrelated files. Test the actual experience locally, report what was changed and review the results with Jonas before advancing to the next phase. Use descriptive commits only after approval, and do not automatically push or publish.
+
+Keep this README as the single living project specification. Revise the relevant sections when approved requirements or actual implementation status changes. Distinguish approved artwork, implemented functionality, reported tests and future work. Preserve development history through Git instead of accumulating contradictory addenda. Do not restructure the documentation into additional files unless approved.
+
+The portfolio will eventually present V1 and V2 as separate experiences, preserving their creative evolution. Publishing decisions are deliberate; do not enable GitHub Pages automatically.
+
+## 10. Credits and attribution
+
+- Original facial drawings: Jonas Sansone.
+- RIPLEY image-processing reference and adapted implementation: Pete Hottelet, [Yautja](https://github.com/petehottelet/yautja). The original MIT license notice is retained in `filters.js` as previously reported; verify and preserve the exact license text. Retain source attribution in the project documentation and eventual portfolio project page.
+- V1 development originated from a Claude-generated React project and was subsequently converted into a browser-native experience; preserve its independent historical archive.
+- Terminator, DOOM and ALIEN are visual references for the planned raster reconstruction aesthetic, not claims of affiliation or licensed assets incorporated into the project.
