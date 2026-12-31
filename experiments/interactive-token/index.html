@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Identity Token · Experiment 02</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <header>
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+      <path d="M0 0h8v8H0zm12 0h8v8h-8zm12 0h8v8h-8zM0 12h8v8H0zm24 0h8v8h-8zM0 24h8v8H0zm12 0h8v8h-8zm12 0h8v8h-8z"/>
+      <path fill="#101314" d="M4 4h4v4H4zm20 0h4v4h-4zM12 24h4v4h-4zm4 4h4v4h-4z"/>
+    </svg>
+    <h1>Interactive Identity Token</h1>
+    <span class="tag">Experiment 02</span>
+  </header>
+  <main>
+    <section>
+      <h2>Camera input <span id="cameraState">Off</span></h2>
+      <div class="screen" id="preview">
+        <video muted playsinline aria-label="Mirrored camera preview"></video>
+        <canvas id="landmarks" aria-hidden="true"></canvas>
+        <div id="standby">
+          <svg width="42" height="32" viewBox="0 0 42 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+            <rect x="1" y="5" width="27" height="22" rx="4"/><path d="M28 13 40 6v20l-12-7"/>
+          </svg>
+          <strong>Camera optional</strong>
+          <p>Video and landmarks stay in this tab. No audio, recording or uploads.</p>
+        </div>
+      </div>
+      <button type="button" id="toggle" aria-controls="preview">Start camera</button>
+      <p id="cameraStatus" role="status">Move left or right to change spacing. Tilt your head to shift eye alignment.</p>
+    </section>
+    <section>
+      <h2>Identity token <span id="tokenState" role="status">Manual</span></h2>
+      <canvas class="screen" id="token" width="600" height="600" aria-label="Synthetic identity token"></canvas>
+      <div class="actions">
+        <button type="button" id="freeze" aria-controls="token controls">Freeze token</button>
+        <button type="button" id="save">Save PNG</button>
+      </div>
+      <p id="saveHint">Save the current token at 600 × 600 pixels, or freeze it first to hold the pattern.</p>
+    </section>
+    <section class="settings">
+      <h2 id="controlTitle">Token controls</h2>
+      <fieldset id="controls" aria-labelledby="controlTitle">
+        <div class="features">
+          <label>Eyes<select id="eyes"></select></label>
+          <label>Nose<select id="nose"></select></label>
+          <label>Mouth<select id="mouth"></select></label>
+        </div>
+        <div class="seed-row">
+          <label>Seed<input id="seed" type="number" min="0" max="4294967295" value="27"></label>
+          <button id="newSeed" type="button">New seed</button>
+        </div>
+        <label>Palette<select id="palette"><option value="cyan">Cyan</option><option value="green">Green</option></select></label>
+        <label>Spacing <output for="spread"></output><input id="spread" type="range" min="-1" max="1" step=".05" value="0"></label>
+        <label>Tilt <output for="tilt"></output><input id="tilt" type="range" min="-1" max="1" step=".05" value="0"></label>
+        <label>Illumination <output for="light"></output><input id="light" type="range" min="0" max="1" step=".05" value=".55"></label>
+      </fieldset>
+      <p>Use the sliders alone or as a starting point for movement.</p>
+    </section>
+  </main>
+  <footer>
+    <details>
+      <summary>64-bit decoder <span id="validity"></span></summary>
+      <p>Only the feature IDs and seed are encoded with a format marker and checksum. The pixel decoder needs the original image size.</p>
+      <pre id="status"></pre>
+    </details>
+    <small>MediaPipe Tasks Vision 0.10.21 · <a href="../mediapipe/vendor/LICENSE">Apache 2.0</a></small>
+  </footer>
+  <noscript>Enable JavaScript and open this page through Live Server.</noscript>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tracked HUD · Cyberpunk Avatar Faker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="../../filters.js" defer></script>
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">Cyberpunk Avatar Faker / Experiment</p>
+        <h1>Tracked HUD</h1>
+      </div>
+      <span id="state" role="status">Camera off</span>
+    </header>
+    <div class="workspace">
+      <section aria-label="Composition">
+        <video hidden muted playsinline></video>
+        <div class="preview">
+          <canvas width="600" height="600" aria-label="Facial schematics, tracked over mirrored video when live"></canvas>
+        </div>
+        <div class="toolbar">
+          <button id="toggle" disabled>Start camera</button>
+          <label><input id="ripley" type="checkbox"> RIPLEY</label>
+          <button id="save" disabled>Save token</button>
+        </div>
+        <p id="status" role="status">Loading schematics…</p>
+      </section>
+
+      <section class="controls" aria-label="HUD controls">
+        <h2>Facial schematics</h2>
+        <div id="selectors"></div>
+        <form id="fit">
+          <div class="heading">
+            <h2>Alignment</h2>
+            <button type="reset">Reset</button>
+          </div>
+          <label>Scale <input type="range" name="scale" min="75" max="130" value="100"><output></output></label>
+          <label>Eyes Y <input type="range" name="eyes" min="-20" max="20" value="0"><output></output></label>
+          <label>Nose Y <input type="range" name="nose" min="-20" max="20" value="0"><output></output></label>
+          <label>Mouth Y <input type="range" name="mouth" min="-20" max="20" value="0"><output></output></label>
+          <p>Vertical offsets follow face size. Positive values move down.</p>
+        </form>
+        <p class="notice">Video and tracking stay in this browser for live preview only. No audio. The 600 × 600 PNG contains only a synthetic Identity Token based on your three selections.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
