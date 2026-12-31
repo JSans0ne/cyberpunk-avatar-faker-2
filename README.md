@@ -1,8 +1,9 @@
 # Cyberpunk Avatar Faker V2
 
 **Repository:** `cyberpunk-avatar-faker-2`  
-**Development status:** Phase 5A — facial schematic artwork approved; application integration pending  
-**Last updated:** December 29, 2026
+**Development status** — Phase 5A schematics integrated. Two independent Phase 5B prototypes validated locally. Production raster rendering remains planned.
+
+**Last updated** — December 30, 2026
 
 ## 1. Creative concept
 
@@ -36,16 +37,18 @@ V2 is a browser-native project. No React, Node.js runtime, Python backend or new
 | `index.html` | Application structure and existing HUD controls |
 | `style.css` | HUD presentation, responsive layout and visual styling |
 | `main.js` | Application coordination, selection state and interaction |
-| `face-parts.js` | Facial configuration definitions and feature rendering |
+| `face-parts.js` | Maps each selection to its HUD schematic and separate PNG artwork |
 | `export.js` | Avatar composition and PNG download |
 | `webcam.js` | Optional camera access, video lifecycle and preview |
 | `filters.js` | RIPLEY-inspired image-processing pipeline and adjustable settings |
+| `experiments/identity-token/` | Standalone synthetic token generator and pixel decoder |
+| `experiments/mediapipe/` | Standalone camera landmark test with local runtime and model |
 | `README.md` | Living project specification, status, creative direction and development roadmap |
 | `AGENTS.md` | Persistent coding-agent instructions |
 
 The responsibilities above describe the established modular structure; inspect the actual current files before changing interfaces or implementation. Preserve separation between selection state, HUD artwork, camera rendering, image processing and export rendering.
 
-### Established behavior to preserve
+### Established production behavior to preserve
 
 - Independent selectors for eyes, nose and mouth; five configurations per feature; selection ID and existing download functionality.
 - Feature previews positioned independently and intentionally separated vertically over the optional webcam image. The audience may align their face physically or choose not to do so.
@@ -99,7 +102,7 @@ Classifiers are fictional computational archetypes using descriptive anatomical 
 
 ### Approved asset library
 
-Expected repository locations (verify local extraction and file names before integration):
+The production HUD uses these files.
 
 ```text
 assets/
@@ -168,19 +171,11 @@ Oral assets use a `620 × 200` viewBox and anatomy stroke width 3. Preserve lip 
 
 Original drawings, approved HUD SVGs and future raster assets are distinct materials. Preserve the originals and finalized SVG geometry. Review actual vector paths or direct renders of those paths, not generated approximations. Do not ask Codex to redesign approved anatomy during integration.
 
-## 6. Immediate development task — Phase 5A integration
+## 6. Phase 5A — HUD integration
 
-**Status:** all 15 SVG designs approved and packaged; integration into the running V2 application has not yet been confirmed. The combined asset family and its appearance in the real HUD still require review.
+All 15 approved SVGs are integrated in commit `076d9ad`. The production HUD loads them directly from `assets/hud/`. Each image fits between the arrows in its original selector row and retains its intrinsic aspect ratio, including the taller nasal viewBox. Preserve the original anatomy, classifications, dashed guides, brackets, nodes and ocular crosshairs. Small annotations can be difficult to read at phone widths.
 
-When authorized to implement Phase 5A:
-
-1. Read this README and the current `AGENTS.md`. Inspect the actual repository and asset folders. Report missing assets or conflicting implementation details rather than inventing replacements.
-2. Review the 15 finalized SVGs together and confirm that their classifiers, paths, transparency and filenames match the approved library.
-3. Connect the existing five choices per selector to the corresponding SVG assets. Preserve selection state, selection IDs, existing interaction and the independent rendering architecture.
-4. Display the actual approved SVGs in the existing HUD. Retain their intrinsic aspect ratios, center each feature independently and preserve appropriate relative scale and line weight. The nasal viewBox differs from those of the eyes and mouths; do not stretch all assets into an identical aspect ratio.
-5. Keep the classification text, dashed guides, brackets, nodes and iris crosshairs included in the source assets. Do not recolor, trace, redraw, crop out or otherwise redesign approved artwork. Restrict any necessary layout changes to integration and fit; broader HUD redesign is Phase 5C.
-6. Preserve the existing avatar export artwork and composition during this phase. The new HUD SVGs contain technical annotations and must not replace the current export paths wholesale. If both currently share rendering definitions, separate the HUD asset mapping from the existing export representation without changing export behavior or feature identity.
-7. Preserve camera access, preview, RIPLEY processing, responsive behavior and operation without a webcam.
+Selection indices and the displayed avatar ID remain zero-based. Each index maps to a schematic numbered 01–05 and its corresponding original export paths. Only those paths reach `export.js`. The webcam preview, RIPLEY filter and HUD annotations stay separate from the download.
 
 ### Phase 5A acceptance checks
 
@@ -191,13 +186,45 @@ When authorized to implement Phase 5A:
 - Test camera off/on, filter off/on, camera-denied/unavailable behavior and camera resource release; preserve previous behavior. Distinguish simulated checks from physical webcam tests.
 - Report actual tests, failures, changed files and remaining manual checks. Review the running application through Live Server with Jonas.
 
-Stop after Phase 5A integration and testing. Do not begin raster artwork, broader HUD redesign, filter refinements or atmospheric scanning effects. Do not commit, push, publish or alter GitHub Pages settings without explicit approval.
+## 7. Phase 5B experiments and subsequent creative development
 
-## 7. Subsequent creative development
+### Independent Phase 5B prototypes
+
+Open the repository root in VS Code and start Live Server. Open either page directly using the paths below. Substitute the displayed port if Live Server uses a port other than 5500. Each page runs on its own. Production loads neither experiment, and no camera data flows into the token generator or avatar export.
+
+#### Identity Token Lab
+
+Open [Identity Token Lab](http://127.0.0.1:5500/experiments/identity-token/index.html). Choose eyes, nose and mouth, set a seed or click **New seed**, then inspect the decoded values below **Save experimental PNG**. The default choices are 02, 02 and 05 with seed 27.
+
+- **Dependencies** — `experiments/identity-token/index.html` contains all code and geometry derived from the approved anatomical paths. It uses browser JavaScript, Canvas 2D, `crypto.getRandomValues()` for new seeds and native PNG download. It requires no camera, model, library or runtime artwork fetch. The adjacent `identity-token.png` is a sample output.
+- **Format** — A 600 × 600 canvas contains a 50 × 50 grid of 12-pixel cells. Four regions each carry 16 bits. The 64-bit packet contains a format marker, three feature IDs (01–05), an unsigned 32-bit seed and a CRC-8 checksum. The decoder reads the rendered pixels. A successful read displays `"valid": true`.
+- **Limits** — Spacing, tilt and illumination are simulated. These controls and the cyan/green palette affect appearance but are absent from the packet. Keep all settings to reproduce the same image. This fictional format assumes the original pixel grid and offers no QR compatibility, scanner, file import or identity authentication. Resizing, cropping or lossy compression may prevent decoding.
+
+#### MediaPipe Face Landmarker
+
+Open [Face Landmarker](http://127.0.0.1:5500/experiments/mediapipe/index.html), click **Start camera** and allow video access. Move out of frame and back to check the overlay, then click **Stop camera**. Use localhost, 127.0.0.1 or HTTPS. Opening the HTML as a local file is unsupported.
+
+- **Dependencies** — Keep `experiments/mediapipe/vendor/` intact (about 22 MB). It contains [@mediapipe/tasks-vision 0.10.21](https://www.npmjs.com/package/@mediapipe/tasks-vision/v/0.10.21), its matching WebAssembly loaders and binaries with and without SIMD, the [Google Face Landmarker float16 model, version 1](https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task) and the [runtime license](experiments/mediapipe/vendor/LICENSE). A browser with JavaScript modules, WebAssembly, WebGL, Canvas 2D and camera support is required. There is no build step, CDN, API key or backend.
+- **Processing** — `experiment.js` loads the local model before requesting video only. It runs in video mode on the CPU and draws transient landmarks over a mirrored preview of one face. The overlay clears when the face disappears. Stop and page exit release the camera and close the model. The page does not record, persist or transmit frames or landmarks, identify people, or request expression scores or transformation matrices.
+- **Limits** — Inference runs synchronously on the browser’s main thread. Responsiveness depends on the device. If startup fails, check the local files, browser support and camera permissions. This page supplies no measurements to production.
+
+### Prototype validation — December 30, 2026
+
+Headless Chrome 159 ran both pages through VS Code Live Server with the other prototype’s directory blocked. The token page required no additional application resources. MediaPipe loaded its script, model and runtime from its own folder.
+
+| Check | Observed result |
+|---|---|
+| Token generation and decoding | All 125 feature combinations decoded correctly in each palette at seed 27 (250 cases). Both seed bounds, **New seed**, slider changes and repeat rendering passed. |
+| Token PNG round trip | A test harness decoded a fresh 600 × 600 download as 05/05/05, seed 123456789. The included sample decoded as 03/02/02, seed 24. |
+| Landmark detection | The real model found 478 landmarks on Google’s sample portrait in a simulated video stream. Dots cleared and returned with the face. Video and overlay bounds matched at desktop and mobile viewport sizes. |
+| Camera and dependency handling | Start, stop, restart, disconnect, permission denial, missing camera, cancellation, late permission grant, page exit and model cleanup passed. Blocking the module, model, WASM binary or loader produced an error before any camera request. |
+| Production isolation | With both experiment directories blocked, production loaded all 15 HUD SVGs, cycled the selectors and downloaded a 600 × 600 avatar PNG. |
+
+Outstanding checks include physical webcam motion and lighting, sustained performance, the non-SIMD runtime, physical mobile devices, Safari and Firefox. The token tests covered original-size PNGs and selected settings. Decoding after image transformations remains untested.
 
 ### Phase 5B — biological reconstruction and raster export
 
-Not started. Develop one corresponding raster feature for each approved schematic, maintaining recognizable anatomical continuity between the selector and the downloaded portrait.
+The production raster renderer remains planned. Neither prototype implements it. Develop one corresponding raster feature for each approved schematic, maintaining recognizable anatomical continuity between the selector and the downloaded portrait.
 
 The intended reconstruction is a monochromatic, biological-looking image on black, with a soft, frosty, low-resolution or chunky-pixel photographic texture. References are the imaging texture of Terminator (not exposed robot anatomy) and the rounded pixel qualities of classic DOOM portraits (not aggressive or screaming expressions).
 
@@ -227,26 +254,25 @@ Develop intermittent scanning lines, fictional code, numerical readouts and stri
 
 Develop a custom in-world authorization experience only after the terminal's visual identity is established. It must trigger the real browser camera permission mechanism, accurately explain privacy behavior and retain full operation without camera access.
 
-TouchDesigner integration, actual biometric recognition, facial tracking, morphing and webcam-based export are outside V2's current scope.
+TouchDesigner integration, biometric recognition, facial tracking, morphing and webcam-based export remain outside the production application’s scope. The landmark experiment stays isolated.
 
 ## 8. Development status and validation record
 
-| Phase | Status as of December 29, 2026 |
+| Phase | Status as of December 30, 2026 |
 |---|---|
 | 1 — Modular foundation | Implemented, manually tested and approved; baseline committed as previously reported. |
 | 2 — Webcam integration | Implemented and approved after physical webcam testing. |
 | 3 — RIPLEY processing | Functionally implemented and approved; appearance refinement deferred. |
-| 4 — Avatar export | Existing PNG export implemented and approved; retest following artwork integration. |
-| 5A — Facial schematic artwork | **15/15 assets approved and packaged. Application integration and combined HUD review pending.** |
-| 5B — Raster artwork and export assembly | Planned; not started. |
+| 4 — Avatar export | Existing PNG export implemented, approved and retested after schematic integration. |
+| 5A — Facial schematic artwork | All 15 assets approved and integrated. |
+| 5B — Technical prototypes | Identity Token Lab and MediaPipe Face Landmarker independently validated in Chrome. See Section 7 for limits. |
+| 5B — Raster artwork and export assembly | Production renderer and creative decisions remain open. |
 | 5C — HUD redesign | Deferred. |
 | 5D — RIPLEY refinement | Deferred. |
 | 6 — Atmospheric graphics | Deferred. |
 | 7 — Branded camera authorization | Deferred. |
 
-Before the artwork upgrade, Codex reported regression matches for all 125 original PNG combinations with camera and filter states varied, as well as desktop/mobile layout and camera lifecycle checks. Jonas manually verified webcam operation and downloads. Safari and Firefox remain unverified. These prior tests apply to the earlier application baseline, not to the newly approved artwork integrated into the application.
-
-The current local extraction state, exact Git commit/push state after earlier approvals and deployment state have not been independently audited. Verify these through the actual repository and GitHub Desktop when relevant.
+Jonas manually verified production webcam operation and downloads before the schematic upgrade. The earlier Phase 5A Chrome regression run verified all 125 selection mappings and byte-identical PNG exports against the pre-integration baseline with the camera off, simulated camera on and RIPLEY enabled. The December 30 production check covered isolation only. Physical webcam validation of the separate MediaPipe experiment remains outstanding.
 
 ## 9. Collaboration, testing and version control
 
@@ -261,6 +287,7 @@ The portfolio will eventually present V1 and V2 as separate experiences, preserv
 ## 10. Credits and attribution
 
 - Original facial drawings: Jonas Sansone.
+- The landmark prototype uses Google’s [MediaPipe Face Landmarker for web](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker/web_js). Section 7 lists the bundled runtime, license and model versions.
 - RIPLEY image-processing reference and adapted implementation: Pete Hottelet, [Yautja](https://github.com/petehottelet/yautja). The original MIT license notice is retained in `filters.js` as previously reported; verify and preserve the exact license text. Retain source attribution in the project documentation and eventual portfolio project page.
 - V1 development originated from a Claude-generated React project and was subsequently converted into a browser-native experience; preserve its independent historical archive.
 - Terminator, DOOM and ALIEN are visual references for the planned raster reconstruction aesthetic, not claims of affiliation or licensed assets incorporated into the project.
