@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find Your Future Face · Tracked Terminal</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../filters.js"></script>
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+<main class="terminal">
+  <div class="tech top">▸▸▸ NEURAL INTERFACE v2.077</div>
+  <div class="content">
+    <div class="frame" aria-hidden="true">
+      <div class="corner tl"></div><div class="corner tr"></div>
+      <div class="corner bl"></div><div class="corner br"></div>
+    </div>
+    <header class="heading">
+      <h1>FIND YOUR FUTURE FACE</h1>
+      <div class="bars" aria-hidden="true"><span></span><span></span><span></span></div>
+    </header>
+
+    <div class="sections">
+      <div id="sections">
+        <video muted playsinline hidden></video>
+        <canvas id="preview" width="600" height="600" aria-label="Selected facial schematics, tracked over mirrored video when live"></canvas>
+      </div>
+      <div id="descriptions" aria-live="polite"></div>
+    </div>
+
+    <button class="download" id="download" type="button" disabled aria-describedby="privacy">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+      STEAL IT HERE
+    </button>
+    <div class="footer">▸ CYBERNETIC CUSTOMIZATION TERMINAL ◂</div>
+  </div>
+
+  <div class="camera-controls">
+    <div class="toolbar">
+      <button type="button" id="toggle" aria-controls="preview" disabled>Start camera</button>
+      <label class="filter-control"><input type="checkbox" id="ripley" aria-controls="preview"> RIPLEY</label>
+      <span id="avatar-id">ID: 0000 ◂◂◂</span>
+    </div>
+    <details>
+      <summary>HUD alignment</summary>
+      <form id="fit">
+        <label>Scale <input type="range" name="scale" min="75" max="130" value="100"><output></output></label>
+        <label>Eyes Y <input type="range" name="eyes" min="-20" max="20" value="0"><output></output></label>
+        <label>Nose Y <input type="range" name="nose" min="-20" max="20" value="0"><output></output></label>
+        <label>Mouth Y <input type="range" name="mouth" min="-20" max="20" value="0"><output></output></label>
+        <button type="reset">Reset</button>
+      </form>
+    </details>
+    <div id="status" role="status">Loading schematics…</div>
+    <div id="privacy">Local video only. The PNG contains only your synthetic token.</div>
+  </div>
+</main>
+
+<template id="part-template">
+  <section class="section">
+    <button type="button" class="arrow prev">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <span class="part-name"></span>
+    <button type="button" class="arrow next">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+  </section>
+</template>
+</body>
+</html>

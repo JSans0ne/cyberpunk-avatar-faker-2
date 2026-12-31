@@ -1,7 +1,9 @@
 # Cyberpunk Avatar Faker V2
 
 **Repository:** `cyberpunk-avatar-faker-2`  
-**Development status** — Production retains the Phase 5A fixed HUD. Experiments 02 and 03 are approved R&D milestones. Experiment 03’s tracked, independently selectable SVG anatomy is the new functional development baseline. The final downloaded avatar aesthetic remains unresolved.
+**Development status** — Experiment 04, Tracked Terminal HUD, is approved. It brings Experiment 03’s live tracking into the original V2 terminal interface. Production retains the Phase 5A fixed HUD.
+
+**Next creative priority** — Decide how the downloaded synthetic avatar should look. RIPLEY lighting refinement and additional HUD embellishments remain deferred.
 
 **Last updated** — December 30, 2026
 
@@ -45,6 +47,7 @@ V2 is a browser-native project. No React, Node.js runtime, Python backend or new
 | `experiments/mediapipe/` | Standalone camera landmark test with local runtime and model |
 | `experiments/interactive-token/` | Experiment 02 — movement-driven token research and reusable token renderer |
 | `experiments/tracked-hud/` | Experiment 03 — tracked SVG preview and independent synthetic PNG export |
+| `experiments/tracked-terminal/` | Experiment 04 — original V2 terminal with stationary selectors, anatomical descriptions and live SVG tracking |
 | `README.md` | Living project specification, status, creative direction and development roadmap |
 | `AGENTS.md` | Persistent coding-agent instructions |
 
@@ -52,7 +55,7 @@ The responsibilities above describe the established modular structure; inspect t
 
 ### Current production behavior
 
-The root page still implements Phase 5A. The approved tracking baseline lives in Experiment 03 and has yet to be integrated into production.
+The root page still implements Phase 5A. Experiment 03 supplies the tracking and export functionality used in Experiment 04. Both remain separate from production.
 
 - Independent selectors for eyes, nose and mouth; five configurations per feature; selection ID and existing download functionality.
 - Feature previews positioned independently and intentionally separated vertically over the optional webcam image. The audience may align their face physically or choose not to do so.
@@ -79,7 +82,7 @@ Phase 3 adapts the RIPLEY preset from Pete Hottelet's [Yautja](https://github.co
 
 The implementation uses the original six-stop palette, spatial smoothing and thermal-like banding driven by image luminance and color approximations. It is not thermal imaging or anatomical segmentation. Bright background objects can appear warm.
 
-Production enables the filter by default. Experiment 03 starts with RIPLEY off. Both pages offer a comparison checkbox. `ripleySettings` in `filters.js` exposes controls for resolution, contrast, warmth, gamma, smoothing, banding and palette. Previously reported processing-grid resolution was 256 pixels; simulated Chrome tests reported approximately 4.85–6.31 ms per frame at 20/30 fps. These are historical test results, not new performance guarantees.
+Production enables the filter by default. Experiments 03 and 04 start with RIPLEY off. All three pages offer a comparison checkbox. `ripleySettings` in `filters.js` exposes controls for resolution, contrast, warmth, gamma, smoothing, banding and palette. Previously reported processing-grid resolution was 256 pixels; simulated Chrome tests reported approximately 4.85–6.31 ms per frame at 20/30 fps. These are historical test results, not new performance guarantees.
 
 Physical testing identified loss of shadow detail in low light and backlit scenes. RIPLEY is functionally approved. Shadow recovery and low-light refinement remain open for Phase 5D.
 
@@ -192,7 +195,7 @@ Selection indices and the displayed avatar ID remain zero-based. Each index maps
 
 ## 7. Phase 5B experiments and subsequent creative development
 
-Open the repository root in VS Code and start Live Server. Use the links below, substituting the displayed port if necessary. Production loads none of these pages. Keep the experiment folders together because Experiments 02 and 03 reuse local files across folders.
+Open the repository root in VS Code and start Live Server. Use the links below, substituting the displayed port if necessary. Production loads none of these pages. Keep the experiment folders together because Experiments 02–04 reuse local files across folders.
 
 ### Original independent prototypes
 
@@ -228,7 +231,7 @@ Outstanding checks include physical webcam motion and lighting, sustained perfor
 
 ### Approved R&D milestones
 
-Both experiments use the local Face Landmarker files in `experiments/mediapipe/vendor/`. **Start camera** requests video only. Processing stays in the browser. Neither page records, stores or transmits camera frames or landmarks. Stopping the camera or leaving the page releases the stream and closes the model. Both pages support manual selection and synthetic PNG download without camera permission.
+Experiments 02–04 use the local Face Landmarker files in `experiments/mediapipe/vendor/`. **Start camera** requests video only. Processing stays in the browser. These pages do not record, store or transmit camera frames or landmarks. Stopping the camera or leaving the page releases the stream and closes the model. All three support manual selection and synthetic PNG download without camera permission.
 
 #### Experiment 02 — [Interactive Identity Token](http://127.0.0.1:5500/experiments/interactive-token/index.html)
 
@@ -255,7 +258,21 @@ Both experiments use the local Face Landmarker files in `experiments/mediapipe/v
 3. Restore the original three choices. Change **Scale** and the vertical offsets, toggle **RIPLEY**, then save again. The two tokens should be identical. Check shadow detail in daylight, low light and backlighting.
 4. Click **Reset**, then **Stop camera**. Check that the camera indicator turns off and manual export still works. Repeat with camera permission denied.
 
-#### Validation of Experiments 02 and 03
+#### Experiment 04 — [Tracked Terminal HUD](http://127.0.0.1:5500/experiments/tracked-terminal/index.html)
+
+**Approved after creative review.** The experiment restores the orange-and-black V2 terminal around a central mirrored webcam view. It retains **FIND YOUR FUTURE FACE**, **NEURAL INTERFACE v2.077**, **CYBERNETIC CUSTOMIZATION TERMINAL**, the zero-based selection ID and **STEAL IT HERE**.
+
+- **Selection and descriptions.** Three stationary pairs of the original arrow buttons flank the viewer. Each pair cycles independently through five configurations. A fixed readout below the image displays the selected type number and anatomical description from each SVG’s `<title>`. The labels use 12 CSS pixels on desktop and 11 on small screens, clear of the moving contours and controls.
+- **Live tracking.** All 15 approved cyan SVGs retain their technical markings. Experiment 03’s camera and rendering modules position the selected artwork over the eyes, nose and mouth with the same smoothing and alignment controls. MediaPipe analyzes the unfiltered frame. The RIPLEY checkbox changes only the displayed video.
+- **Synthetic download.** **STEAL IT HERE** uses Experiment 03’s independent exporter. Only the three manual feature choices pass to the Identity Token renderer, which uses seed 27 and the cyan palette. The 600 × 600 PNG retains the 64-bit packet and excludes webcam pixels, landmarks, participant geometry and HUD graphics.
+
+**Manual review**
+
+1. Open the terminal with the camera off. Cycle each arrow pair in both directions. Check the corresponding artwork, description and selection ID, then save a PNG.
+2. Click **Start camera**. Move, tilt, change distance and step out of frame and back. Check that the artwork follows each region while the arrows and descriptions stay fixed. Repeat with **RIPLEY** enabled.
+3. Keep the same selections, adjust **HUD alignment** and save again. Compare the two synthetic PNGs. They should be identical. Click **Stop camera** and confirm that selection and download still work.
+
+#### Validation of Experiments 02–04
 
 The recorded Chrome 159 runs used Live Server, simulated video and the real local MediaPipe model. The manual checks above are repeatable review steps. Comprehensive physical webcam validation remains outstanding.
 
@@ -265,13 +282,16 @@ The recorded Chrome 159 runs used Live Server, simulated video and the real loca
 | 02 — interaction | Movement changed the pattern while the packet stayed constant. Face loss, redetection, freeze, camera stop, save and resume passed. |
 | 03 — tracked HUD | All 15 SVG choices worked independently. All three regions followed simulated translation, tilt and scale. Face loss and return, alignment controls, reset and RIPLEY switching passed. |
 | 03 — export isolation | All 125 PNGs decoded correctly and matched the Lab pixel for pixel. For unchanged selections, sampled downloads were byte-identical across camera off, denial, live movement, face loss, alignment changes and RIPLEY switching. Blocking the renderer produced no download. |
+| 04 — terminal and labels | All six arrows cycled independently in both directions, including wraparound. All 15 descriptions matched the SVG titles. The layout checks found no overlap among the controls, labels and viewer across 14 viewport sizes from 320 to 1920 CSS pixels wide. |
+| 04 — live interaction | All three regions followed simulated movement, tilt and changes in distance. Tracking worked with RIPLEY on and off. The arrows and descriptions stayed fixed. Face loss, redetection, alignment adjustments and reset passed. |
+| 04 — synthetic export | All 125 PNGs decoded successfully and matched Experiment 03 byte for byte. With selections held constant, sampled downloads stayed identical through camera denial, motion, face loss, alignment changes and RIPLEY switching. |
 | Camera and regressions | Start, stop, denial, disconnect, cancellation, late permission and cleanup passed. Production loaded all 15 SVGs and downloaded a 600 × 600 avatar with the experiments blocked. The original prototypes remained operational. |
 
 Experiment 03 reached roughly 6–8 tracking updates per second in sampled headless runs with software rendering. Check sustained responsiveness, alignment during expressions and extreme angles, and lighting on physical hardware. Small SVG annotations can be difficult to read at a distance.
 
-### Phase 5B — proposed biological reconstruction and raster export
+### Phase 5B — downloaded avatar aesthetic
 
-**The final downloaded avatar aesthetic remains unresolved.** The R&D approvals establish the interaction and export behavior. The token renderer is an experimental output. Production still uses the existing avatar artwork.
+**The final visual treatment remains open.** Experiment 04 establishes the approved terminal interaction and synthetic export behavior. The Identity Token is an experimental output. Production still uses the existing avatar artwork. The next creative decision is how the downloaded avatar should express the three selected configurations while remaining independent of webcam data.
 
 The earlier raster proposal explores a monochromatic, biological-looking image on black, with a soft, frosty, low-resolution photographic texture. References include the imaging texture of Terminator and the rounded pixel qualities of classic DOOM portraits. If this direction is chosen, preserve the anatomical continuity between each schematic and its corresponding raster feature.
 
@@ -287,11 +307,11 @@ The earlier raster proposal explores a monochromatic, biological-looking image o
 
 ### Phase 5C — broader HUD visual design
 
-Redesign the larger terminal interface after schematic and reconstruction artwork are established. Develop the overall layout, typography, interface wording, controls, visual hierarchy and worldbuilding presentation. The existing layout is a functional foundation, not the final design.
+Additional HUD embellishments and broader changes to layout, typography, controls and worldbuilding remain deferred while the downloaded avatar aesthetic is unresolved.
 
 ### Phase 5D — RIPLEY visual refinement
 
-Review the filter in daylight, low light and backlit conditions. Evaluate shadow recovery, exposure, gamma, opacity and other settings as appropriate. Preserve the real-time performance, source license and local processing architecture. These are potential refinements, not implemented changes.
+RIPLEY lighting refinement remains deferred. Future work may evaluate shadow recovery, exposure, gamma and opacity in daylight, low light and backlit conditions. Preserve real-time performance, the source license and local processing.
 
 ### Phase 6 — independent atmospheric graphics
 
@@ -315,9 +335,10 @@ Tracked SVG placement is the approved direction for live interaction. TouchDesig
 | 5B — Technical prototypes | Identity Token Lab and MediaPipe Face Landmarker independently validated in Chrome. See Section 7 for limits. |
 | 5B — Experiment 02 | Approved R&D milestone. Movement-driven token variation retained for research. |
 | 5B — Experiment 03 | Approved R&D milestone. Tracked selectable SVG anatomy and independent synthetic export form the functional development baseline. |
-| 5B — Final downloaded avatar | Aesthetic and production renderer remain unresolved. |
-| 5C — HUD redesign | Deferred. |
-| 5D — RIPLEY refinement | Deferred. |
+| 5B — Experiment 04 | Approved. The original terminal integrates stationary arrows, readable descriptions, live SVG tracking and independent synthetic export. |
+| 5B — Final downloaded avatar | Next creative priority. The visual treatment and production renderer remain unresolved. |
+| 5C — HUD redesign and embellishments | Deferred. |
+| 5D — RIPLEY lighting and shadow refinement | Deferred. |
 | 6 — Atmospheric graphics | Deferred. |
 | 7 — Branded camera authorization | Deferred. |
 
@@ -336,7 +357,7 @@ The portfolio will eventually present V1 and V2 as separate experiences, preserv
 ## 10. Credits and attribution
 
 - Original facial drawings: Jonas Sansone.
-- The landmark prototype and Experiments 02 and 03 use Google’s [MediaPipe Face Landmarker for web](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker/web_js). Section 7 lists the bundled runtime, license and model versions.
+- The landmark prototype and Experiments 02–04 use Google’s [MediaPipe Face Landmarker for web](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker/web_js). Section 7 lists the bundled runtime, license and model versions.
 - RIPLEY image-processing reference and adapted implementation: Pete Hottelet, [Yautja](https://github.com/petehottelet/yautja). The original MIT license notice is retained in `filters.js` as previously reported; verify and preserve the exact license text. Retain source attribution in the project documentation and eventual portfolio project page.
 - V1 development originated from a Claude-generated React project and was subsequently converted into a browser-native experience; preserve its independent historical archive.
 - Terminator, DOOM and ALIEN are visual references for the raster proposal. The project claims no affiliation and incorporates no licensed assets from those works.
